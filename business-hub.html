@@ -1,0 +1,1447 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glorious Graphics — Business Hub</title>
+<style>
+:root{
+  --bg:#f6f1e6;--bg2:#fffcf4;--side:#2c1f0b;--panel:#ffffff;--panel2:#fffdf8;
+  --line:#e7d9b8;--txt:#35280f;--muted:#7c6a49;--dim:#a49472;
+  --gold:#bd9400;--gold2:#ffe246;--brown:#452100;
+  --violet:#9a7700;--green:#2f8f5b;--red:#c4453b;--blue:#2d6ca8;--orange:#c97a12;
+  --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(155deg,var(--bg),var(--bg2));color:var(--txt);min-height:100vh;font-size:14px}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:232px;flex-shrink:0;background:linear-gradient(180deg,#3a280d,#241704);border-right:1px solid #5a4218;padding:18px 13px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;color:#f4e4b8}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 18px;border-bottom:1px solid rgba(255,226,70,.22);margin-bottom:14px}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ffe246,#bd9400);display:grid;place-items:center;font-size:20px;font-weight:900;color:#3a2500;flex-shrink:0;box-shadow:0 6px 16px rgba(255,226,70,.22);overflow:hidden}
+.brand .logo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.brand b{display:block;font-size:14px;line-height:1.25;color:#fff4d6}
+.brand small{color:#d9b45c;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:4px;border:0;border-radius:10px;background:transparent;color:#d8c69c;font-size:13.5px;font-weight:600;text-align:left;transition:.16s}
+.navbtn:hover{background:rgba(255,226,70,.12);color:#fff4d6}
+.navbtn.active{background:linear-gradient(135deg,#ffe246,#bd9400);color:#3a2500;box-shadow:0 6px 16px rgba(189,148,0,.3)}
+.navbtn .ic{font-size:16px;width:20px;text-align:center}
+.navsec{color:#b99a58;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin:15px 10px 7px;font-weight:700}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,226,70,.22);padding-top:12px}
+.side-foot button{width:100%;margin-bottom:6px}
+.side-note{color:#cbb78e;font-size:10.5px;line-height:1.5;padding:6px 4px}
+main{flex:1;min-width:0}
+.topbar{min-height:62px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(255,252,244,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.rolechip{padding:5px 11px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid var(--line)}
+.rolechip.admin{color:#9a7700;border-color:#e6cf87;background:#fff7dd}
+.rolechip.operator{color:var(--blue);border-color:#bfd8ec;background:#eaf4fb}
+.topbar h2{margin:0;font-size:17px;white-space:nowrap;color:var(--brown)}
+.topbar .date{color:var(--muted);font-size:12px;white-space:nowrap}
+.searchbox{position:relative;margin-left:auto;flex:1;max-width:320px}
+.searchbox input{width:100%;padding:9px 12px 9px 34px;border-radius:9px;border:1px solid var(--line);background:#fffdf7;color:var(--txt);outline:none}
+.searchbox input:focus{border-color:var(--gold)}
+.searchbox .si{position:absolute;left:11px;top:9px;color:var(--muted)}
+.results{position:absolute;top:42px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px rgba(69,33,0,.16);max-height:360px;overflow:auto;z-index:40;display:none}
+.results.show{display:block}
+.results .r{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
+.results .r:hover{background:rgba(189,148,0,.1)}
+.results .r small{display:block;color:var(--muted);font-size:10.5px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.content{padding:20px 22px 60px;max-width:1480px;margin:auto}
+.view{display:none}
+.view.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pagehead h1{margin:0;font-size:21px;color:var(--brown)}
+.pagehead p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:12.5px;font-weight:700;background:#fffaf0;color:var(--txt);transition:.16s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.btn.pri{background:linear-gradient(135deg,#ffe246,#bd9400);color:#3a2500;border-color:transparent;box-shadow:0 5px 14px rgba(189,148,0,.22)}
+.btn.vio{background:linear-gradient(135deg,#d8ad00,#8a6a00);color:#fff;border-color:transparent}
+.btn.grn{background:#e7f5ec;color:var(--green);border-color:#b9dfc9}
+.btn.red{background:#fdecea;color:var(--red);border-color:#f3c9c4}
+.btn.sm{padding:6px 9px;font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:0 8px 22px rgba(90,66,24,.07)}
+.panel h3{margin:0 0 3px;font-size:14px;color:var(--brown)}
+.panel .sub{color:var(--muted);font-size:11.5px;margin:0 0 14px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi{padding:15px;border-top:3px solid var(--gold)}
+.kpi .lab{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-size:23px;font-weight:800;margin:7px 0 2px;color:var(--brown)}
+.kpi .hint{font-size:11px;color:var(--dim)}
+.kpi.g .val{color:var(--green)}.kpi.r .val{color:var(--red)}.kpi.y .val{color:#9a7700}.kpi.b .val{color:var(--blue)}.kpi.v .val{color:var(--violet)}
+.cols2{grid-template-columns:1.35fr 1fr}
+.cols2b{grid-template-columns:1fr 1fr}
+.cols3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;background:#fffaf0}
+tbody tr:hover{background:rgba(189,148,0,.065)}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.rate{color:#9a7700;font-weight:700;white-space:nowrap}
+.tbl-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:11px}
+.tbl-wrap.short{max-height:330px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.small{font-size:11px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.tag{font-size:10px;padding:3px 7px;border-radius:99px;background:#eaf4fb;color:var(--blue);white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:#efe7d5;overflow:hidden}
+.bar>div{height:100%;border-radius:99px}
+.chart{display:flex;align-items:flex-end;gap:7px;height:120px;padding-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .bars{display:flex;gap:2px;align-items:flex-end;height:94px;width:100%;justify-content:center}
+.chart .b{width:11px;border-radius:4px 4px 0 0;min-height:2px}
+.chart .lbl{font-size:9.5px;color:var(--dim)}
+.chart .barlabel{font-size:9px;font-weight:800;color:var(--brown);white-space:nowrap;margin-bottom:2px}
+.chart .bars{height:94px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;font-weight:700}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #e3d5b5;background:#fffdf7;color:var(--txt);font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(189,148,0,.12)}
+textarea{resize:vertical;min-height:62px}
+input[type=date]{color-scheme:light}
+input[type=number]{appearance:textfield}
+.sec-title{font-size:11px;color:#9a7700;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:16px 0 9px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.picker{position:relative;margin-bottom:10px}
+.picker .results{top:40px}
+.modal-back{position:fixed;inset:0;background:rgba(44,31,11,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.modal{background:#fff;border:1px solid var(--line);border-radius:16px;width:min(840px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(69,33,0,.3)}
+.modal.sm{width:min(500px,100%)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffdf7;z-index:2}
+.modal-head h3{margin:0;font-size:16px;color:var(--brown)}
+.modal-body{padding:18px 20px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fffdf7}
+.x{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(24px);background:var(--green);color:#fff;padding:11px 20px;border-radius:99px;font-weight:800;opacity:0;pointer-events:none;transition:.28s;z-index:120;font-size:13px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--red);color:#fff}
+.empty{text-align:center;color:var(--dim);padding:34px 10px;font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{width:auto;min-width:140px;flex:1}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.timeline .t{position:relative;padding:0 0 12px;font-size:12px}
+.timeline .t:before{content:'';position:absolute;left:-19px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.timeline .t small{display:block;color:var(--dim)}
+.detail-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;gap:10px}
+.detail-row b{text-align:right}
+.qtotal{font-size:26px;font-weight:800;color:#9a7700}
+#printArea{display:none}
+#loginOverlay{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#3a280d,#bd9400 55%,#7a5c00);display:flex;align-items:center;justify-content:center;padding:18px}
+.logincard{width:min(430px,100%);background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 30px 80px rgba(69,33,0,.4)}
+.logincard .lg{font-size:36px;text-align:center;margin-bottom:6px}
+.logincard h2{margin:0;text-align:center;font-size:20px;color:var(--brown)}
+.logincard .ls{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 22px}
+.logincard .btn{width:100%;margin-top:10px;padding:12px}
+.logincard .err{color:var(--red);font-size:12px;text-align:center;min-height:18px;margin-top:8px}
+@media(max-width:900px){.sidebar{width:64px}.sidebar .brand div,.sidebar .navbtn span.t,.navsec,.side-foot,.side-note{display:none}.navbtn{justify-content:center}.topbar .date{display:none}}
+@media print{
+  body{background:#fff;color:#111}
+  .sidebar,.topbar,.content,.modal-back,.toast{display:none!important}
+  #printArea{display:block!important;padding:20px;font-family:Arial,sans-serif;color:#111}
+  #printArea h1{font-size:22px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo" id="sideAvatar">🧑</div><div><b>Glorious Graphics</b><small>Business Hub</small></div></div>
+    <div class="navsec">Workspace</div>
+    <button class="navbtn active" data-act="nav" data-view="dashboard"><span class="ic">📊</span><span class="t">Dashboard</span></button>
+    <button class="navbtn" data-act="nav" data-view="inquiry"><span class="ic">📝</span><span class="t">New Inquiry / Order</span></button>
+    <button class="navbtn" data-act="nav" data-view="orders"><span class="ic">📦</span><span class="t">Orders &amp; Deadlines</span></button>
+    <button class="navbtn" data-act="nav" data-view="customers"><span class="ic">👥</span><span class="t">Customers (CRM)</span></button>
+    <div class="navsec">Money &amp; Sales</div>
+    <button class="navbtn" data-act="nav" data-view="cashflow"><span class="ic">💰</span><span class="t">Cashflow</span></button>
+    <button class="navbtn" data-act="nav" data-view="pos"><span class="ic">🧾</span><span class="t">POS / Counter Sale</span></button>
+    <button class="navbtn" data-act="nav" data-view="catalog"><span class="ic">📋</span><span class="t">Price Catalog</span></button>
+    <div class="navsec">System</div>
+    <button class="navbtn" data-act="nav" data-view="settings"><span class="ic">⚙️</span><span class="t">Settings &amp; Data</span></button>
+    <div class="side-foot">
+      <div class="side-note" id="roleNote" style="color:var(--txt)"></div>
+      <button class="btn sm" data-act="unlock" style="width:100%;margin-bottom:6px">🔓 Admin Unlock</button>
+      <button class="btn sm" data-act="logout" style="width:100%;margin-bottom:6px">🔄 Switch User / Logout</button>
+      <button class="btn sm" data-act="backup" style="width:100%">💾 Backup Data</button>
+      <div class="side-note">Data is saved in this browser. Take a backup regularly.</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <span class="date" id="topDate"></span>
+      <div class="searchbox">
+        <span class="si">🔍</span>
+        <input id="globalSearch" placeholder="Search order, customer, product…  (press /)" autocomplete="off" />
+        <div class="results" id="searchResults"></div>
+      </div>
+      <div class="quick">
+        <button class="btn sm" data-act="nav" data-view="dashboard">← Dashboard</button>
+        <span class="rolechip" id="topRole"></span>
+        <button class="btn sm" data-act="logout">🔄 Switch User</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active"></section>
+      <!-- INQUIRY / ORDER EDITOR -->
+      <section id="view-inquiry" class="view"></section>
+      <!-- ORDERS -->
+      <section id="view-orders" class="view"></section>
+      <!-- CUSTOMERS -->
+      <section id="view-customers" class="view"></section>
+      <!-- CASHFLOW -->
+      <section id="view-cashflow" class="view"></section>
+      <!-- POS -->
+      <section id="view-pos" class="view"></section>
+      <!-- CATALOG -->
+      <section id="view-catalog" class="view"></section>
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view"></section>
+    </div>
+  </main>
+</div>
+
+<div id="loginOverlay"></div>
+<div id="modalRoot"></div>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="application/json" style="display:none" />
+
+<script>
+/* ============================================================
+   GLORIOUS GRAPHICS — BUSINESS HUB
+   All modules share one local database. No server needed.
+   ============================================================ */
+const K={catalog:'gg2_catalog',customers:'gg2_customers',orders:'gg2_orders',payments:'gg2_payments',sales:'gg2_sales',expenses:'gg2_expenses',users:'gg2_users',settings:'gg2_settings'};
+const DEF_CATALOG=[
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'8X12',r:300,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'10X12',r:400,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'12X15',r:600,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'12X18',r:800,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'16X20',r:1200,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'16X24',r:1500,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'20X30',r:2000,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN PHOTO FRAME',s:'24X36',r:2800,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'8X12',r:950,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'10X12',r:1100,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'12X15',r:1500,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'12X18',r:2000,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'16X20',r:2800,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'16X24',r:3500,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'20X30',r:4500,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'ACRYLIC PHOTO FRAME',s:'24X36',r:6000,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'8X12',r:450,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'10X12',r:550,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'12X15',r:700,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'12X18',r:1050,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'16X20',r:1400,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'16X24',r:1850,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'20X30',r:2400,u:'Per Piece'},
+  {c:'PHOTO FRAME',p:'WOODEN ACRYLIC',s:'24X36',r:3200,u:'Per Piece'},
+  {c:'SUBLIMATION',p:'MUG',s:'Standard',r:200,u:'Per Piece'},
+  {c:'SUBLIMATION',p:'MAGIC MUG',s:'Standard',r:450,u:'Per Piece'},
+  {c:'FLEX BANNER',p:'FLEX BANNER',s:'Custom Sq.Ft',r:20,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'BLACK BACK',s:'Custom Sq.Ft',r:30,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'BANNER WITH FRAME',s:'Custom Sq.Ft',r:55,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'BANNER STANDY',s:'Custom Sq.Ft',r:60,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'ECCO STAR',s:'Custom Sq.Ft',r:40,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'VINYL',s:'Custom Sq.Ft',r:40,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'ECCO VINYL',s:'Custom Sq.Ft',r:55,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'VINYL + FOAM SHEET',s:'Custom Sq.Ft',r:70,u:'Per Sq.Ft'},
+  {c:'FLEX BANNER',p:'ECCO VINYL + FOAM SHEET',s:'Custom Sq.Ft',r:90,u:'Per Sq.Ft'},
+  {c:'DIGITAL OFFSET PRINT',p:'250 GSM - SINGLE SIDE',s:'12X18 (Single Sheet)',r:100,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'250 GSM - SINGLE SIDE',s:'12X18 (Bulk 25+ Sheets)',r:40,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'250 GSM - DOUBLE SIDE',s:'12X18 (Single Sheet)',r:150,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'250 GSM - DOUBLE SIDE',s:'12X18 (Bulk 25+ Sheets)',r:50,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'300 GSM - SINGLE SIDE',s:'12X18 (Single Sheet)',r:120,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'300 GSM - SINGLE SIDE',s:'12X18 (Bulk 25+ Sheets)',r:48,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'300 GSM - DOUBLE SIDE',s:'12X18 (Single Sheet)',r:180,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'300 GSM - DOUBLE SIDE',s:'12X18 (Bulk 25+ Sheets)',r:60,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'GUMMING STICKER',s:'12X18 (Single Sheet)',r:100,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'GUMMING STICKER',s:'12X18 (Bulk 25+ Sheets)',r:40,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'TRANSPARENT STICKER',s:'12X18 (Single Sheet)',r:120,u:'Per Sheet'},
+  {c:'DIGITAL OFFSET PRINT',p:'TRANSPARENT STICKER',s:'12X18 (Bulk 25+ Sheets)',r:60,u:'Per Sheet'}
+];
+const DEF_SETTINGS={business:'Glorious Graphics',phone:'',address:'',gst:'',upi:'',footer:'Rates verified with master price list • Custom sizes subject to final print bleed',ordSeq:0,posSeq:0,profilePic:'',favicon:'',lastAutoBackup:'',
+  directItems:[{id:'d1',name:'Passport Size Photo',rate:20},{id:'d2',name:'4x6 Print',rate:30},{id:'d3',name:'A4 Print',rate:20}]};
+const STATUSES=[
+  {k:'Inquiry',c:'#8a7bff'},{k:'Quoted',c:'#5ec8ff'},{k:'Awaiting Approval',c:'#ffc857'},
+  {k:'Awaiting Advance',c:'#ff9b54'},{k:'Design',c:'#b388ff'},{k:'Confirmed',c:'#3ddc97'},
+  {k:'Ready for Production',c:'#f5b942'},{k:'In Production',c:'#ff8a5b'},
+  {k:'Ready for Dispatch',c:'#5ec8ff'},{k:'Ready',c:'#00d2b8'},{k:'Completed',c:'#3ddc97'},
+  {k:'Delivered',c:'#2ecc71'},{k:'Cancelled',c:'#ff6b81'}
+];
+const CLOSED=['Completed','Delivered','Cancelled'];
+/* One-time fresh start: remove old customers/orders/payments/sales/expenses and sheet links, keep catalog */
+(function freshStart(){
+  if(localStorage.getItem('gg2_fresh_v3'))return;
+  const cat=localStorage.getItem(K.catalog);
+  Object.keys(K).forEach(k=>localStorage.removeItem(K[k]));
+  Object.keys(localStorage).filter(k=>k.indexOf('gg2_backup_')===0).forEach(k=>localStorage.removeItem(k));
+  if(cat)localStorage.setItem(K.catalog,cat);
+  localStorage.setItem('gg2_fresh_v3','1');
+})();
+const DB={};
+Object.keys(K).forEach(k=>{ try{const v=localStorage.getItem(K[k]);DB[k]=v?JSON.parse(v):null;}catch(e){DB[k]=null;} });
+if(!Array.isArray(DB.catalog)) DB.catalog=DEF_CATALOG.map(x=>({...x}));
+['customers','orders','payments','sales','expenses','users'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});
+if(!DB.settings||typeof DB.settings!=='object') DB.settings={...DEF_SETTINGS};
+DB.settings={...DEF_SETTINGS,...DB.settings};
+if(!Array.isArray(DB.settings.directItems)||!DB.settings.directItems.length)DB.settings.directItems=DEF_SETTINGS.directItems.map(x=>({...x}));
+['catalog','customers','orders','payments','sales','expenses','users','settings'].forEach(k=>{if(!localStorage.getItem(K[k]))persist(k);});
+function persist(k){try{localStorage.setItem(K[k],JSON.stringify(DB[k]));}catch(e){toast('Storage full! Export a backup.','err');}}
+
+/* ============================================================
+   LOGIN / USERS — email based, admin manages users
+   ============================================================ */
+const session={userId:null,role:null};
+const ADMIN_ONLY=['catalog-new','catalog-edit','catalog-delete','direct-new','direct-delete','settings-save','backup','restore','reset','delete-order','customer-delete','ed-manual','txn-edit','txn-delete','user-new','user-edit','user-delete','pick-profile','pick-favicon'];
+function hashPw(s){let h=2166136261;const str='gg-user-'+String(s);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
+function currentUser(){return DB.users.find(u=>u.id===session.userId)||null;}
+function applyRoleUI(){
+  const admin=session.role==='admin',u=currentUser(),n=$('roleNote');
+  if(n)n.innerHTML=`Signed in as <b style="color:${admin?'var(--gold)':'var(--blue)'}">${esc(u?u.name:'')}</b><br><span class="dim">${admin?'🔑 Admin':'👤 User'} · ${esc(u?u.email:'')}</span>`;
+  const tr=$('topRole');if(tr){tr.className='rolechip '+(admin?'admin':'operator');tr.textContent=admin?'🔑 Admin':'👤 User';}
+  const av=$('sideAvatar');if(av)av.innerHTML=DB.settings.profilePic?`<img src="${DB.settings.profilePic}" />`:'🧑';
+  document.body.classList.toggle('is-operator',!admin);
+  document.querySelectorAll('[data-ed-rate]').forEach(el=>{el.readOnly=!admin;el.style.opacity=admin?'1':'.6';});
+  ['edDiscount','posDisc'].forEach(id=>{const el=$(id);if(el){el.readOnly=!admin;el.style.opacity=admin?'1':'.6';}});
+  const lock=$('edLockNote');if(lock)lock.style.display=admin?'none':'block';
+}
+function afterLogin(){applyRoleUI();nav(activeView||'dashboard');dailyBackup();}
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function dateFmt(s){if(!s)return '—';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function daysUntil(s){if(!s)return null;const a=new Date(today()+'T00:00:00'),b=new Date(s+'T00:00:00');return Math.round((b-a)/86400000);}
+function pill(status){const s=STATUSES.find(x=>x.k===status)||STATUSES[0];return `<span class="pill" style="background:${s.c}22;color:${s.c}">${esc(s.k)}</span>`;}
+function deadlinePill(o){const d=daysUntil(o.deadline);if(!o.deadline||['Delivered','Cancelled'].includes(o.status))return '<span class="dim small">—</span>';if(d<0)return `<span class="pill" style="background:#ff6b8122;color:#ff6b81">Overdue ${-d}d</span>`;if(d<=2)return `<span class="pill" style="background:#f5b94222;color:#f5b942">Due ${d===0?'today':d+'d'}</span>`;return `<span class="small muted">${dateFmt(o.deadline)}</span>`;}
+function toast(msg,type){const t=$('toast');t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='toast',2300);}
+function orderTotal(o){return (o.items||[]).reduce((a,i)=>a+(+i.rate||0)*(+i.qty||0),0);}
+function paidFor(id){return DB.payments.filter(p=>p.orderId===id).reduce((a,p)=>a+(+p.amount||0),0);}
+function balanceOf(o){return Math.max(0,orderTotal(o)-(+o.discount||0)-paidFor(o.id));}
+function custName(id){const c=DB.customers.find(x=>x.id===id);return c?c.name:'—';}
+function nextOrderNo(){DB.settings.ordSeq=(DB.settings.ordSeq||0)+1;persist('settings');return 'GG-'+(new Date().getFullYear())+'-'+String(DB.settings.ordSeq).padStart(4,'0');}
+function nextBillNo(){DB.settings.posSeq=(DB.settings.posSeq||0)+1;persist('settings');return 'POS-'+(new Date().getFullYear())+'-'+String(DB.settings.posSeq).padStart(4,'0');}
+function directItems(){return DB.settings.directItems||[];}
+function showLogin(){
+  const ov=$('loginOverlay'),pic=DB.settings.profilePic?`<img src="${DB.settings.profilePic}" style="width:64px;height:64px;border-radius:50%;object-fit:cover" />`:'🖼️';
+  ov.style.display='flex';
+  if(!DB.users.length){
+    ov.innerHTML=`<div class="logincard"><div class="lg">${pic}</div><h2>Glorious Graphics</h2>
+      <p class="ls">Create the main Admin account</p>
+      <div class="field"><label>Admin Name *</label><input id="suName" placeholder="Full name" /></div>
+      <div class="field"><label>Email *</label><input id="suEmail" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Password *</label><input id="suPass" type="password" /></div>
+      <div class="field"><label>Confirm Password *</label><input id="suPass2" type="password" /></div>
+      <div class="err" id="loginErr"></div><button class="btn pri" id="setupGo">Create Admin &amp; Continue</button></div>`;
+    $('setupGo').onclick=()=>{
+      const name=$('suName').value.trim(),email=$('suEmail').value.trim().toLowerCase(),pw=$('suPass').value,pw2=$('suPass2').value;
+      if(!name||!email||!pw){$('loginErr').textContent='Fill in all fields';return;}
+      if(!/^\S+@\S+\.\S+$/.test(email)){$('loginErr').textContent='Enter a valid email';return;}
+      if(pw.length<4){$('loginErr').textContent='Password must be at least 4 characters';return;}
+      if(pw!==pw2){$('loginErr').textContent='Passwords do not match';return;}
+      DB.users.push({id:uid(),name,email,pass:hashPw(pw),role:'admin',createdAt:today()});persist('users');
+      toast('Admin account created ✓');showLogin();
+    };
+  }else{
+    ov.innerHTML=`<div class="logincard"><div class="lg">${pic}</div><h2>Glorious Graphics</h2>
+      <p class="ls">Business Hub — sign in with your email</p>
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Password</label><input id="loginPass" type="password" /></div>
+      <div class="err" id="loginErr"></div><button class="btn pri" id="loginGo">Sign In</button></div>`;
+    const attempt=()=>{
+      const email=$('loginEmail').value.trim().toLowerCase(),pw=$('loginPass').value;
+      const u=DB.users.find(x=>x.email===email);
+      if(u&&u.pass===hashPw(pw)){
+        session.userId=u.id;session.role=u.role;
+        try{sessionStorage.setItem('gg2_session',JSON.stringify({userId:u.id}));}catch(e){}
+        ov.innerHTML='';ov.style.display='none';afterLogin();toast('Welcome, '+u.name);
+      }else{$('loginErr').textContent='Incorrect email or password';}
+    };
+    $('loginGo').onclick=attempt;
+    ['loginEmail','loginPass'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')attempt();});
+  }
+}
+function initAuth(){
+  let saved=null;
+  try{saved=JSON.parse(sessionStorage.getItem('gg2_session')||'null');}catch(e){}
+  if(saved&&saved.userId){
+    const u=DB.users.find(x=>x.id===saved.userId);
+    if(u){session.userId=u.id;session.role=u.role;$('loginOverlay').style.display='none';afterLogin();return;}
+  }
+  showLogin();
+}
+function requireAdmin(cb,label){
+  openModal('Admin Access Required',`<p style="line-height:1.6;margin:0 0 14px">${esc(label||'This action needs admin access.')}</p>
+    <div class="field"><label>Admin Email</label><input id="unlockEmail" type="email" /></div>
+    <div class="field"><label>Admin Password</label><input id="unlockPass" type="password" /></div>
+    <div class="small" id="unlockErr" style="color:var(--red);min-height:16px"></div>`,
+    `<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="unlockGo">Unlock</button>`,true);
+  const go=()=>{
+    const u=DB.users.find(x=>x.email===$('unlockEmail').value.trim().toLowerCase());
+    if(u&&u.role==='admin'&&u.pass===hashPw($('unlockPass').value)){
+      session.userId=u.id;session.role='admin';
+      try{sessionStorage.setItem('gg2_session',JSON.stringify({userId:u.id}));}catch(e){}
+      applyRoleUI();closeModal();toast('Admin access granted');cb();
+    }else{$('unlockErr').textContent='Admin credentials not recognised';}
+  };
+  $('unlockGo').onclick=go;
+  $('unlockPass').onkeydown=e=>{if(e.key==='Enter')go();};
+}
+function dailyBackup(){
+  const d=today();
+  if(DB.settings.lastAutoBackup===d)return;
+  try{
+    const data={};Object.keys(K).forEach(k=>data[k]=DB[k]);
+    localStorage.setItem('gg2_backup_'+d,JSON.stringify(data));
+    Object.keys(localStorage).filter(k=>k.indexOf('gg2_backup_')===0).sort().slice(0,-7).forEach(k=>localStorage.removeItem(k));
+    DB.settings.lastAutoBackup=d;persist('settings');
+  }catch(e){}
+}
+function userModal(id){
+  const u=id?DB.users.find(x=>x.id===id):null;
+  openModal(u?'Edit User':'Add User',`<div class="form-grid">
+    <div class="field"><label>Name *</label><input id="umName" value="${esc(u?u.name:'')}" /></div>
+    <div class="field"><label>Email *</label><input id="umEmail" type="email" value="${esc(u?u.email:'')}" /></div>
+    <div class="field"><label>Password ${u?'(leave blank to keep)':'*'}</label><input id="umPass" type="password" /></div>
+    <div class="field"><label>Role</label><select id="umRole"><option value="user" ${u&&u.role==='user'?'selected':''}>User — daily work</option><option value="admin" ${u&&u.role==='admin'?'selected':''}>Admin — full control</option></select></div>
+  </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="umSave">Save User</button>`,true);
+  $('umSave').onclick=()=>{
+    const name=$('umName').value.trim(),email=$('umEmail').value.trim().toLowerCase(),pw=$('umPass').value,role=$('umRole').value;
+    if(!name||!email||(!u&&!pw)){toast('Name, email and password are required','err');return;}
+    if(!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a valid email','err');return;}
+    const dup=DB.users.find(x=>x.email===email&&(!u||x.id!==u.id));
+    if(dup){toast('That email is already in use','err');return;}
+    if(pw&&pw.length<4){toast('Password must be at least 4 characters','err');return;}
+    if(u){Object.assign(u,{name,email,role});if(pw)u.pass=hashPw(pw);}
+    else DB.users.push({id:uid(),name,email,role,pass:hashPw(pw),createdAt:today()});
+    persist('users');closeModal();toast('User saved ✓');renderSettings();
+  };
+}
+function changePasswordModal(){
+  openModal('Change Password',`<div class="field"><label>Current Password</label><input id="cpOld" type="password" /></div><div class="field"><label>New Password</label><input id="cpNew" type="password" /></div>`,
+    `<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="cpSave">Change Password</button>`,true);
+  $('cpSave').onclick=()=>{
+    const u=currentUser();
+    if(!u||u.pass!==hashPw($('cpOld').value)){toast('Current password is wrong','err');return;}
+    const np=$('cpNew').value;if(np.length<4){toast('New password too short','err');return;}
+    u.pass=hashPw(np);persist('users');closeModal();toast('Password changed ✓');
+  };
+}
+/* ---------- modal ---------- */
+function openModal(title,body,foot,small){
+  $('modalRoot').innerHTML=`<div class="modal-back" data-act="modal-back"><div class="modal${small?' sm':''}">
+    <div class="modal-head"><h3>${title}</h3><button class="x" data-act="close-modal">✕</button></div>
+    <div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}</div></div>`;
+}
+function closeModal(){$('modalRoot').innerHTML='';}
+function confirmBox(msg,cb){
+  openModal('Confirm',`<p style="margin:0;line-height:1.6">${esc(msg)}</p>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn red" id="confirmYes">Yes, continue</button>`,true);
+  $('confirmYes').onclick=()=>{closeModal();cb();};
+}
+
+/* ---------- sales growth helpers ---------- */
+function salesRecords(){
+  const out=[];
+  DB.orders.forEach(o=>{const v=orderTotal(o);if(v>0)out.push({d:o.orderDate||o.inquiryDate||o.createdAt||'',a:v});});
+  DB.sales.forEach(s=>out.push({d:s.date||'',a:+s.total||0}));
+  return out.filter(x=>x.d);
+}
+function salesGroup(rec,fn,limit){
+  const m={};rec.forEach(r=>{const k=fn(String(r.d));if(k)m[k]=(m[k]||0)+r.a;});
+  return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).slice(-limit);
+}
+function catOfItem(it){
+  if(String(it.s||'').toLowerCase()==='counter sale')return 'DIRECT SALE';
+  const p=String(it.p||'').toUpperCase();
+  const hit=DB.catalog.find(x=>x.p.toUpperCase()===p||(x.p.length>4&&p.includes(x.p.toUpperCase())));
+  if(hit)return hit.c;
+  if(/FRAME/.test(p))return 'PHOTO FRAME';
+  if(/MUG/.test(p))return 'SUBLIMATION';
+  if(/BANNER|VINYL|FB/.test(p))return 'FLEX BANNER';
+  if(/STICKER|CARD|GSM|PRINT|PP/.test(p))return 'DIGITAL OFFSET PRINT';
+  return 'OTHER';
+}
+let growthRange='month';
+function shortMoney(n){
+  n=Number(n)||0;
+  if(n>=10000000)return '₹'+(n/10000000).toFixed(1)+'Cr';
+  if(n>=100000)return '₹'+(n/100000).toFixed(1)+'L';
+  if(n>=1000)return '₹'+(n/1000).toFixed(1)+'k';
+  return '₹'+n.toFixed(0);
+}
+function barsHtml(data,color){
+  const mx=Math.max(1,...data.map(d=>d[1]));
+  return `<div class="chart" style="height:150px;justify-content:center">${data.map(([l,v])=>`<div class="col" style="max-width:74px"><div class="barlabel">${shortMoney(v)}</div><div class="bars"><div class="b" style="height:${v/mx*94}px;background:${color}" title="${esc(l)}: ${money(v)}"></div></div><div class="lbl">${esc(l)}</div></div>`).join('')}</div>`;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const orders=DB.orders, active=orders.filter(o=>!CLOSED.includes(o.status));
+  const overdue=active.filter(o=>o.deadline&&daysUntil(o.deadline)<0);
+  const inquiries=orders.filter(o=>['Inquiry','Quoted','Awaiting Approval','Awaiting Advance','Design'].includes(o.status));
+  const month=today().slice(0,7);
+  const inMonth=(d)=>String(d||'').slice(0,7)===month;
+  const mp=DB.payments,ms=DB.sales;
+  const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+  const orderCash=sum(mp.filter(p=>String(p.mode||'').toLowerCase()==='cash').map(p=>p.amount));
+  const orderUpi=sum(mp.filter(p=>/upi/i.test(p.mode||'')).map(p=>p.amount));
+  const posCash=sum(ms.filter(s=>String(s.mode||'').toLowerCase()==='cash').map(s=>s.total));
+  const posUpi=sum(ms.filter(s=>/upi/i.test(s.mode||'')).map(s=>s.total));
+  const grossIn=sum(mp.map(p=>p.amount))+sum(ms.map(s=>s.total));
+  const cashIn=orderCash+posCash, upiIn=orderUpi+posUpi;
+  const cashOut=sum(DB.expenses.map(e=>e.amount));
+  const counter=cashIn-cashOut;
+  const outstanding=orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+balanceOf(o),0);
+  const deadlines=orders.filter(o=>!CLOSED.includes(o.status)&&o.deadline).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,6);
+  const recent=[...DB.payments.map(p=>({d:p.date,label:'Payment · '+(p.type||'')+' · '+custName(p.customerId),amt:+p.amount,dir:1,ref:p.orderId?DB.orders.find(o=>o.id===p.orderId)?.orderNo:'—'})),
+    ...DB.sales.map(s=>({d:s.date,label:'POS Sale · '+s.billNo,amt:+s.total,dir:1,ref:s.billNo})),
+    ...DB.expenses.map(e=>({d:e.date,label:'Expense · '+e.description,amt:+e.amount,dir:-1,ref:e.category}))].sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,6);
+  const rec=salesRecords(),dayMap={};
+  rec.forEach(r=>{const k=String(r.d).slice(0,10);dayMap[k]=(dayMap[k]||0)+r.a;});
+  const dayData=[];for(let i=13;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');dayData.push([dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}),dayMap[k]||0]);}
+  const monthData=salesGroup(rec,d=>d.slice(0,7),12).map(([k,v])=>[k,v]);
+  const yearData=salesGroup(rec,d=>d.slice(0,4),6);
+  const catTot={};
+  DB.orders.forEach(o=>(o.items||[]).forEach(i=>{const c=catOfItem(i);catTot[c]=(catTot[c]||0)+(+i.rate||0)*(+i.qty||0);}));
+  DB.sales.forEach(s=>(s.items||[]).forEach(i=>{const c=catOfItem(i);catTot[c]=(catTot[c]||0)+(+i.amount||(+i.rate||0)*(+i.qty||0));}));
+  const catArr=Object.entries(catTot).sort((a,b)=>b[1]-a[1]),catMax=Math.max(1,...catArr.map(x=>x[1]));
+  const chartData=growthRange==='day'?dayData:growthRange==='year'?yearData:monthData;
+  const chartLabel=growthRange==='day'?'day':growthRange==='year'?'year':'month';
+  const chartTotal=chartData.reduce((a,d)=>a+d[1],0),chartAvg=chartData.length?chartTotal/chartData.length:0;
+  const chartBest=chartData.reduce((a,d)=>d[1]>a[1]?d:a,['—',0]);
+  $('view-dashboard').innerHTML=`
+  <div class="pagehead"><div><h1>Dashboard</h1><p>Complete picture of inquiries, orders, deadlines and cash — updated live.</p></div>
+    <div class="quick"><button class="btn pri" data-act="new-editor">+ New Inquiry</button><button class="btn vio" data-act="nav" data-view="pos">🧾 POS Sale</button><button class="btn" data-act="expense-new">+ Expense</button></div></div>
+  <div class="grid kpis">
+    <div class="panel kpi g" style="border-color:#e6cf87"><div class="lab">💵 Cash on Counter</div><div class="val">${money(counter)}</div><div class="hint">Cash In − Expenses</div></div>
+    <div class="panel kpi g"><div class="lab">Cash In</div><div class="val">${money(cashIn)}</div><div class="hint">Order ${money(orderCash)} + POS ${money(posCash)}</div></div>
+    <div class="panel kpi b"><div class="lab">UPI In</div><div class="val">${money(upiIn)}</div><div class="hint">Order ${money(orderUpi)} + POS ${money(posUpi)}</div></div>
+    <div class="panel kpi b"><div class="lab">Active Orders</div><div class="val">${active.length}</div><div class="hint">of ${orders.length} total · ${inquiries.length} in pipeline</div></div>
+    <div class="panel kpi r"><div class="lab">Overdue</div><div class="val">${overdue.length}</div><div class="hint">Past delivery deadline</div></div>
+    <div class="panel kpi v"><div class="lab">Balance to Collect</div><div class="val">${money(outstanding)}</div><div class="hint">From all orders</div></div>
+  </div>
+  <div class="grid cols2" style="margin-top:14px">
+    <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Upcoming &amp; Overdue Deadlines</h3><button class="btn sm" data-act="nav" data-view="orders">View all</button></div><p class="sub">Never miss a delivery date</p>
+      ${deadlines.length?`<div class="tbl-wrap short"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Deadline</th></tr></thead><tbody>${deadlines.map(o=>`<tr style="cursor:pointer" data-act="view-order" data-id="${o.id}"><td><b>${esc(o.orderNo)}</b></td><td>${esc(custName(o.customerId))}</td><td>${pill(o.status)}</td><td>${deadlinePill(o)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No pending deadlines 🎉</div>'}
+    </div>
+    <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Recent Money Activity</h3><button class="btn sm" data-act="nav" data-view="cashflow">View cashflow</button></div><p class="sub">Latest payments, sales and expenses</p>
+      ${recent.length?`<div class="tbl-wrap short"><table><thead><tr><th>Date</th><th>Details</th><th class="num">Amount</th></tr></thead><tbody>${recent.map(r=>`<tr><td class="muted small">${dateFmt(r.d)}</td><td>${esc(r.label)}<br><small class="dim">${esc(r.ref)}</small></td><td class="num" style="color:${r.dir>0?'var(--green)':'var(--red)'}">${r.dir>0?'+':'−'}${money(r.amt)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No money activity yet. Confirm an order or record a POS sale.</div>'}
+    </div>
+   </div>
+   <div class="panel" style="margin-top:14px">
+     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+       <div><h3>📈 Sales Growth</h3><p class="sub" style="margin:0">One graph — switch between Day, Month and Year. Each pillar shows its sales value.</p></div>
+       <div class="quick">
+         <button class="btn sm ${growthRange==='day'?'pri':''}" data-act="growth-range" data-range="day">Day</button>
+         <button class="btn sm ${growthRange==='month'?'pri':''}" data-act="growth-range" data-range="month">Month</button>
+         <button class="btn sm ${growthRange==='year'?'pri':''}" data-act="growth-range" data-range="year">Year</button>
+       </div>
+     </div>
+     <div class="detail-row" style="margin-top:12px;flex-wrap:wrap;gap:8px">
+       <span>Total in view: <b>${money(chartTotal)}</b></span>
+       <span>Average per pillar: <b>${money(chartAvg)}</b></span>
+       <span>Best ${chartLabel}: <b>${esc(chartBest[0])} · ${money(chartBest[1])}</b></span>
+     </div>
+     ${barsHtml(chartData.length?chartData:[['No data',0]],'#bd9400')}
+     <div class="sec-title">Category Performance — which categories are doing well</div>
+     ${catArr.length?catArr.map(([c,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="bar"><div style="width:${v/catMax*100}%;background:linear-gradient(90deg,#bd9400,#ffe246)"></div></div></div>`).join(''):'<div class="empty">No sales data yet.</div>'}
+   </div>`;
+}
+
+/* ============================================================
+   INQUIRY / ORDER EDITOR
+   ============================================================ */
+let editor={items:[],editingId:null};
+function openEditor(id){
+  const o=id?DB.orders.find(x=>x.id===id):null;
+  editor={items:o?JSON.parse(JSON.stringify(o.items||[])):[],editingId:id||null};
+  const custOpts=DB.customers.map(c=>`<option value="${c.id}" ${o&&o.customerId===c.id?'selected':''}>${esc(c.name)}${c.phone?' · '+esc(c.phone):''}</option>`).join('');
+  $('view-inquiry').innerHTML=`
+  <div class="pagehead"><div><h1>${o?'Edit '+esc(o.orderNo):'New Inquiry / Order'}</h1><p>Build a quote from the catalog, then confirm it by receiving an advance.</p></div>
+    <div class="quick"><button class="btn" data-act="nav" data-view="orders">← Back to Orders</button></div></div>
+  <div class="grid cols2b">
+    <div class="panel">
+      <h3>Customer &amp; Delivery</h3><p class="sub">Step 1 — who and when</p>
+      <div class="form-grid">
+        <div class="field full"><label>Find customer by mobile / name</label><input id="edMobile" placeholder="Type 10-digit mobile number or name…" autocomplete="off" /><div class="small" id="edCustHint" style="margin-top:5px;color:var(--muted)">New or existing — identified by mobile number</div></div>
+        <div class="field full"><label>Customer</label><select id="edCustomer"><option value="__new">+ Add New Customer…</option><option value="">— or select existing —</option>${custOpts}</select></div>
+        <div class="field full" id="edNewCust" style="display:none"><div class="form-grid"><div class="field"><label>New customer name *</label><input id="edNewName" placeholder="Full name" /></div><div class="field"><label>Mobile number *</label><input id="edNewPhone" placeholder="10-digit mobile" /></div></div></div>
+        <div class="field"><label>Inquiry Date</label><input type="date" id="edDate" value="${o?o.inquiryDate:today()}" /></div>
+        <div class="field"><label>Delivery Deadline</label><input type="date" id="edDeadline" value="${o?o.deadline||'':''}" /></div>
+        <div class="field full"><label>Notes / Requirements</label><textarea id="edNotes" placeholder="Design details, size instructions, special requirements…">${esc(o?o.notes||'':'')}</textarea></div>
+      </div>
+      <div class="sec-title">Item Selection — with live catalog price</div>
+      <div class="form-grid">
+        <div class="field"><label>Category</label><select id="edCat"></select></div>
+        <div class="field"><label>Product</label><select id="edProd"></select></div>
+        <div class="field full"><label>Size / Specification</label><select id="edSize"></select></div>
+      </div>
+      <div class="detail-row" style="background:rgba(245,185,66,.09);padding:9px;border-radius:8px;margin-bottom:8px"><span>Catalog Rate (auto-filled)</span><b id="edRatePreview" class="rate">—</b></div>
+      <div id="edCustomBox" style="display:none;border:1px solid #e6cf87;border-radius:10px;padding:10px;margin-bottom:10px;background:#fffaf0">
+        <div class="sec-title" style="margin:0 0 8px">📐 Custom Area (Flex Banner / Vinyl)</div>
+        <div class="form-grid">
+          <div class="field"><label>Unit</label><select id="edAreaUnit"><option value="ft">Feet (ft)</option><option value="in">Inches (in)</option></select></div>
+          <div class="field"><label>Width</label><input id="edWidth" type="number" min="0" step="0.25" value="10" /></div>
+          <div class="field"><label>Height</label><input id="edHeight" type="number" min="0" step="0.25" value="12" /></div>
+        </div>
+        <div class="detail-row" style="background:rgba(189,148,0,.09);padding:8px;border-radius:8px"><span>Total Area (Sq.Ft)</span><b id="edAreaDisplay" class="rate">0.00 sq.ft</b></div>
+        <div class="small muted" style="margin-top:6px">Rate is per sq.ft — this calculated area becomes the quantity in the quote.</div>
+      </div>
+      <button class="btn vio sm" id="edAddBtn" data-act="ed-add-selected">+ Add Selected Item to Quote</button>
+      <div class="sec-title" style="margin-bottom:6px">…or quick search</div>
+      <div class="picker"><input id="edSearch" placeholder="Type product name, size or category…" autocomplete="off" /><div class="results" id="edResults"></div></div>
+      <div class="small muted">Choose Category › Product › Size — the rate comes straight from the catalog and fills into the quote. Quantity is editable below.</div>
+    </div>
+    <div class="panel">
+      <h3>Quote Items</h3><p class="sub">Step 2 — build the order</p>
+      <div id="edItems"></div>
+      <button class="btn sm" data-act="ed-manual" style="margin-top:8px">+ Add manual item</button>
+      <div class="sec-title">Summary</div>
+      <div class="detail-row"><span>Subtotal</span><b id="edSubtotal">₹0.00</b></div>
+      <div class="detail-row"><span>Discount (₹)</span><b><input type="number" id="edDiscount" min="0" value="${o?o.discount||0:0}" ${session.role==='admin'?'':'readonly'} style="width:110px;text-align:right;padding:5px;${session.role==='admin'?'':'opacity:.6'}" /></b></div>
+      <div class="detail-row"><span>Grand Total</span><b class="qtotal" id="edGrand">₹0.00</b></div>
+      ${o?`<div class="detail-row"><span>Already received</span><b style="color:var(--green)">${money(paidFor(o.id))}</b></div><div class="detail-row"><span>Balance</span><b style="color:var(--gold)">${money(balanceOf(o))}</b></div>`:''}
+      <div class="quick" style="margin-top:16px">
+        <button class="btn pri" data-act="ed-save">Save ${o?'Changes':'Inquiry'}</button>
+        <button class="btn grn" data-act="ed-confirm">${o&&o.status!=='Inquiry'&&o.status!=='Quoted'?'Add Payment':'Save &amp; Confirm (Advance)'}</button>
+      </div>
+    </div>
+  </div>`;
+  renderEditorItems();
+  calcEditor();
+  $('edCustomer').onchange=()=>{const isNew=$('edCustomer').value==='__new';$('edNewCust').style.display=isNew?'block':'none';if(isNew&&$('edMobile').value)$('edNewPhone').value=$('edMobile').value.replace(/\D/g,'');};
+  $('edMobile').value=o?(DB.customers.find(c=>c.id===o.customerId)?.phone||o.mobile||''):'';
+  $('edMobile').oninput=()=>{
+    const v=$('edMobile').value.trim(),hint=$('edCustHint'),digits=v.replace(/\D/g,'');
+    if(!v){hint.textContent='New or existing — identified by mobile number';hint.style.color='var(--muted)';return;}
+    const found=DB.customers.find(c=>(c.phone&&digits.length>=6&&c.phone.replace(/\D/g,'')===digits)||c.name.toLowerCase().includes(v.toLowerCase()));
+    if(found){
+      $('edCustomer').value=found.id;$('edNewCust').style.display='none';
+      hint.innerHTML='✅ Existing customer: <b>'+esc(found.name)+'</b>'+(found.phone?' · '+esc(found.phone):'');hint.style.color='var(--green)';
+    }else if(digits.length>=10){
+      $('edCustomer').value='__new';$('edNewCust').style.display='block';$('edNewPhone').value=digits;
+      hint.innerHTML='➕ New customer — enter the name below';hint.style.color='var(--gold)';
+    }else{hint.textContent='Keep typing a mobile number or name…';hint.style.color='var(--muted)';}
+  };
+  $('edCat').onchange=edPopulateProds;
+  $('edProd').onchange=edPopulateSizes;
+  $('edSize').onchange=edRatePreview;
+  ['edWidth','edHeight','edAreaUnit'].forEach(id=>$(id).addEventListener('input',edUpdateArea));
+  $('edAreaUnit').onchange=edUpdateArea;
+  edPopulateCats();
+  $('edDiscount').oninput=calcEditor;
+  $('edSearch').oninput=()=>{
+    const q=$('edSearch').value.trim().toLowerCase();
+    const r=$('edResults');
+    if(!q){r.className='results';return;}
+    const hits=DB.catalog.filter(x=>(x.c+' '+x.p+' '+x.s).toLowerCase().includes(q)).slice(0,12);
+    r.innerHTML=hits.length?hits.map(x=>`<div class="r" data-act="ed-pick" data-key="${esc(x.c+'|'+x.p+'|'+x.s)}">${esc(x.p)} <small>${esc(x.c)} · ${esc(x.s)} · ${money(x.r)} / ${esc(x.u)}</small></div>`).join(''):'<div class="r muted">No match found</div>';
+    r.className='results show';
+  };
+}
+function edPopulateCats(){
+  const cats=[...new Set(DB.catalog.map(x=>x.c))];
+  $('edCat').innerHTML='<option value="">— Category —</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  edPopulateProds();
+}
+function edPopulateProds(){
+  const c=$('edCat').value,cur=$('edProd').value;
+  const ps=[...new Set(DB.catalog.filter(x=>!c||x.c===c).map(x=>x.p))];
+  $('edProd').innerHTML='<option value="">— Product —</option>'+ps.map(p=>`<option value="${esc(p)}" ${p===cur?'selected':''}>${esc(p)}</option>`).join('');
+  edPopulateSizes();
+}
+function edPopulateSizes(){
+  const c=$('edCat').value,p=$('edProd').value;
+  const ss=[...new Set(DB.catalog.filter(x=>(!c||x.c===c)&&(!p||x.p===p)).map(x=>x.s))];
+  $('edSize').innerHTML='<option value="">— Size —</option>'+ss.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  edRatePreview();
+}
+function edSelectedItem(){
+  if(!$('edCat'))return null;
+  const c=$('edCat').value,p=$('edProd').value,s=$('edSize').value;
+  return DB.catalog.find(x=>(!c||x.c===c)&&(!p||x.p===p)&&(!s||x.s===s))||null;
+}
+function edIsSq(it){return !!(it&&/sq/i.test(it.u||''));}
+function edUpdateArea(){
+  if(!$('edAreaDisplay'))return 0;
+  const w=+$('edWidth').value||0,h=+$('edHeight').value||0,u=$('edAreaUnit').value;
+  const area=u==='in'?w*h/144:w*h;
+  $('edAreaDisplay').textContent=area.toFixed(2)+' sq.ft';
+  return area;
+}
+function edSetSelection(it){
+  $('edCat').value=it.c;edPopulateProds();$('edProd').value=it.p;edPopulateSizes();$('edSize').value=it.s;edRatePreview();
+}
+function edRatePreview(){
+  if(!$('edRatePreview'))return;
+  const it=edSelectedItem();
+  $('edRatePreview').textContent=it?money(it.r)+' / '+it.u:'—';
+  const sq=edIsSq(it);
+  $('edCustomBox').style.display=sq?'block':'none';
+  $('edAddBtn').textContent=sq?'+ Add Custom Area to Quote':'+ Add Selected Item to Quote';
+  if(sq)edUpdateArea();
+}
+function edAddSelected(){
+  const it=edSelectedItem();
+  if(!it||!$('edProd').value){toast('Select a product (and size) first','err');return;}
+  const sq=edIsSq(it);
+  let qty=1,note='';
+  if(sq){
+    const w=+$('edWidth').value||0,h=+$('edHeight').value||0,u=$('edAreaUnit').value,area=edUpdateArea();
+    if(w<=0||h<=0||area<=0){toast('Enter valid width and height','err');return;}
+    qty=Math.round(area*100)/100;
+    note=`${w} × ${h} ${u} = ${area.toFixed(2)} sq.ft`;
+  }
+  editor.items.push({c:it.c,p:it.p,s:it.s,u:it.u,rate:it.r,qty,note});
+  renderEditorItems();calcEditor();toast(it.p+' added at '+money(it.r)+(sq?' × '+qty+' sq.ft':'')+' ✓');
+}
+function renderEditorItems(){
+  const box=$('edItems');if(!box)return;
+  box.innerHTML=editor.items.length?`<table><thead><tr><th>Item</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th><th></th></tr></thead><tbody>${editor.items.map((it,i)=>`<tr>
+    <td><b class="small">${esc(it.p)}</b><br><small class="dim">${esc(it.s)}${it.note?' · '+esc(it.note):''}</small></td>
+    <td class="num"><input type="number" min="0" step="1" value="${it.rate}" data-ed-rate="${i}" ${session.role==='admin'?'':'readonly'} style="width:82px;text-align:right;padding:5px;${session.role==='admin'?'':'opacity:.6;background:rgba(255,255,255,.03)'}" /></td>
+    <td class="num"><input type="number" min="1" step="1" value="${it.qty}" data-ed-qty="${i}" style="width:58px;text-align:right;padding:5px" /></td>
+    <td class="num rate" data-ed-amt="${i}">${money(it.rate*it.qty)}</td>
+    <td><button class="btn sm red" data-act="ed-remove" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No items yet — use the item selector or quick search above.</div>'+(session.role!=='admin'?'<div class="small muted" id="edLockNote" style="margin-top:8px">🔒 Rates are locked for operators. Use “Admin Unlock” in the sidebar to change prices.</div>':'');
+}
+function calcEditor(){
+  if(!$('edSubtotal'))return;
+  const sub=editor.items.reduce((a,i)=>a+(+i.rate||0)*(+i.qty||0),0);
+  const disc=+$('edDiscount').value||0;
+  $('edSubtotal').textContent=money(sub);
+  $('edGrand').textContent=money(Math.max(0,sub-disc));
+}
+function editorPayload(){
+  const sel=$('edCustomer').value;
+  let cid=sel;
+  let newCustomer=false;
+  if(sel==='__new'){
+    const name=$('edNewName').value.trim(),phone=$('edNewPhone').value.trim().replace(/\D/g,'');
+    if(!name){toast('Enter the new customer name','err');return null;}
+    if(phone.length<10){toast('Enter a valid 10-digit mobile number','err');return null;}
+    const existing=DB.customers.find(c=>c.phone&&c.phone.replace(/\D/g,'')===phone);
+    if(existing){cid=existing.id;toast('Existing customer matched by mobile ✓');}
+    else{cid=uid();DB.customers.push({id:cid,name,phone,email:'',address:'',notes:'',createdAt:today()});persist('customers');newCustomer=true;}
+  }
+  if(!cid){toast('Select a customer first','err');return null;}
+  if(!editor.items.length){toast('Add at least one item','err');return null;}
+  const items=editor.items.map(i=>({c:i.c,p:i.p,s:i.s,u:i.u,rate:+i.rate||0,qty:+i.qty||1}));
+  const phone=(DB.customers.find(c=>c.id===cid)||{}).phone||'';
+  return {customerId:cid,mobile:phone,newCustomer,inquiryDate:$('edDate').value||today(),deadline:$('edDeadline').value,notes:$('edNotes').value.trim(),discount:+$('edDiscount').value||0,items};
+}
+function saveEditor(thenConfirm){
+  const p=editorPayload();if(!p)return;
+  const sub=p.items.reduce((a,i)=>a+i.rate*i.qty,0),grand=Math.max(0,sub-p.discount);
+  if(editor.editingId){
+    const o=DB.orders.find(x=>x.id===editor.editingId);
+    if(!o){toast('Order not found','err');return;}
+    Object.assign(o,p,{subtotal:sub,grand});
+    persist('orders');toast('Order updated ✓');
+    if(thenConfirm)openAdvanceModal(o.id,!['Inquiry','Quoted'].includes(o.status));
+    else{nav('orders');if(p.newCustomer&&orderMobile(o))openWhatsApp(o.id,'created');}
+  }else{
+    const o={id:uid(),orderNo:nextOrderNo(),...p,subtotal:sub,grand,status:thenConfirm?'Confirmed':'Inquiry',orderDate:thenConfirm?today():'',createdAt:today(),
+      timeline:[{date:today(),text:'Inquiry created'}]};
+    DB.orders.push(o);persist('orders');toast((thenConfirm?'Order confirmed':'Inquiry saved')+' · '+o.orderNo);
+    if(thenConfirm)openAdvanceModal(o.id);
+    else{nav('orders');if(p.newCustomer&&orderMobile(o))openWhatsApp(o.id,'created');}
+  }
+}
+
+/* ---------- advance / payment modal ---------- */
+function openAdvanceModal(orderId,isBalance){
+  const o=DB.orders.find(x=>x.id===orderId);if(!o)return;
+  const paid=paidFor(o.id),bal=Math.max(0,orderTotal(o)-(+o.discount||0)-paid);
+  openModal(isBalance?'Receive Balance Payment':'Confirm Order · Receive Advance',`
+    <div class="detail-row"><span>Order</span><b>${esc(o.orderNo)} · ${esc(custName(o.customerId))}</b></div>
+    <div class="detail-row"><span>Grand Total</span><b>${money(Math.max(0,orderTotal(o)-(+o.discount||0)))}</b></div>
+    <div class="detail-row"><span>Already Received</span><b style="color:var(--green)">${money(paid)}</b></div>
+    <div class="detail-row"><span>Balance Due</span><b style="color:var(--gold)">${money(bal)}</b></div>
+    <div class="form-grid" style="margin-top:16px">
+      <div class="field"><label>Amount Received (₹) *</label><input type="number" id="pmAmount" min="0" step="1" value="${isBalance?bal.toFixed(0):''}" placeholder="0" /></div>
+      <div class="field"><label>Payment Mode</label><select id="pmMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Cheque</option></select></div>
+      <div class="field"><label>Date</label><input type="date" id="pmDate" value="${today()}" /></div>
+      <div class="field"><label>Reference / Note</label><input id="pmNote" placeholder="Optional" /></div>
+    </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn grn" id="pmSave">Save Payment</button>`,true);
+  $('pmSave').onclick=()=>{
+    const amt=+$('pmAmount').value||0;
+    if(amt<=0){toast('Enter a valid amount','err');return;}
+    DB.payments.push({id:uid(),date:$('pmDate').value||today(),orderId:o.id,customerId:o.customerId,amount:amt,mode:$('pmMode').value,type:isBalance?'Balance':'Advance',note:$('pmNote').value.trim()});
+    persist('payments');
+    if(!isBalance){
+      if(o.status==='Inquiry'||o.status==='Quoted'){o.status='Confirmed';o.orderDate=today();o.timeline.push({date:today(),text:'Order confirmed with advance '+money(amt)});}
+      else{o.timeline.push({date:today(),text:'Advance received '+money(amt)});}
+      persist('orders');
+    }else{o.timeline.push({date:today(),text:'Balance payment '+money(amt)});persist('orders');}
+    closeModal();toast('Payment recorded ✓');
+    if(activeView==='inquiry')nav('orders');else refresh();
+    if(orderMobile(o))openWhatsApp(o.id,'payment',{amount:amt});
+  };
+}
+
+/* ============================================================
+   ORDERS
+   ============================================================ */
+let orderFilter={status:'',q:'',sort:'deadline'},showCompleted=false;
+function renderOrders(){
+  let list=[...DB.orders];
+  if(orderFilter.status)list=list.filter(o=>o.status===orderFilter.status);
+  if(orderFilter.q){const q=orderFilter.q.toLowerCase();list=list.filter(o=>(o.orderNo+' '+custName(o.customerId)+' '+(o.items||[]).map(i=>i.p).join(' ')).toLowerCase().includes(q));}
+  const active=list.filter(o=>!CLOSED.includes(o.status));
+  const completed=list.filter(o=>CLOSED.includes(o.status));
+  active.sort((a,b)=>orderFilter.sort==='deadline'?(a.deadline||'9999').localeCompare(b.deadline||'9999'):String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  completed.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  const rowHtml=(o,bg)=>`<tr style="background:${bg}">
+      <td><b>${esc(o.orderNo)}</b><br><small class="dim">${dateFmt(o.inquiryDate)}</small></td>
+      <td>${esc(custName(o.customerId))}</td>
+      <td><select data-order-status="${o.id}" style="width:130px;padding:5px;font-size:11px">${STATUSES.map(s=>`<option ${o.status===s.k?'selected':''}>${s.k}</option>`).join('')}</select></td>
+      <td style="font-weight:700">${deadlinePill(o)}</td>
+      <td class="num">${money(Math.max(0,orderTotal(o)-(+o.discount||0)))}</td>
+      <td class="num" style="color:var(--green)">${money(paidFor(o.id))}</td>
+      <td class="num" style="color:${balanceOf(o)>0?'var(--gold)':'var(--dim)'}">${money(balanceOf(o))}</td>
+      <td><button class="btn sm" data-act="view-order" data-id="${o.id}">Open</button></td></tr>`;
+  const table=(arr,bg)=>`<div class="tbl-wrap"><table><thead><tr><th>Order No.</th><th>Customer</th><th>Status</th><th>Deadline</th><th class="num">Total</th><th class="num">Received</th><th class="num">Balance</th><th></th></tr></thead><tbody>${arr.map(o=>rowHtml(o,bg)).join('')}</tbody></table></div>`;
+  const groups=[
+    {t:'🔴 OVERDUE — highest priority',bg:'rgba(255,107,129,.11)',items:active.filter(o=>o.deadline&&daysUntil(o.deadline)<0)},
+    {t:'🟠 DUE TODAY / WITHIN 2 DAYS',bg:'rgba(245,185,66,.11)',items:active.filter(o=>o.deadline&&daysUntil(o.deadline)>=0&&daysUntil(o.deadline)<=2)},
+    {t:'🔵 UPCOMING — sorted by deadline date',bg:'rgba(94,200,255,.05)',items:active.filter(o=>o.deadline&&daysUntil(o.deadline)>2)},
+    {t:'⚪ NO DEADLINE SET',bg:'',items:active.filter(o=>!o.deadline)}
+  ];
+  $('view-orders').innerHTML=`
+  <div class="pagehead"><div><h1>Orders &amp; Deadlines</h1><p>Overdue first, then by deadline date. Completed orders are kept aside below.</p></div>
+    <button class="btn pri" data-act="new-editor">+ New Inquiry / Order</button></div>
+  <div class="panel">
+    <div class="filters">
+      <input id="ordQ" placeholder="🔍 Search order no / customer / item" value="${esc(orderFilter.q)}" />
+      <select id="ordStatus"><option value="">All Statuses</option>${STATUSES.map(s=>`<option value="${s.k}" ${orderFilter.status===s.k?'selected':''}>${s.k}</option>`).join('')}</select>
+      <select id="ordSort"><option value="deadline" ${orderFilter.sort==='deadline'?'selected':''}>Sort: Deadline</option><option value="newest" ${orderFilter.sort==='newest'?'selected':''}>Sort: Newest</option></select>
+    </div>
+    ${active.length?groups.filter(g=>g.items.length).map(g=>`<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><h3 style="margin:0;font-size:13px">${g.t}</h3><span class="pill" style="background:rgba(255,255,255,.07);color:var(--muted)">${g.items.length}</span></div>${table(g.items,g.bg)}</div>`).join(''):'<div class="empty">No active orders match this filter.</div>'}
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h3 style="margin:0">✅ Completed / Delivered / Cancelled <span class="pill" style="background:rgba(255,255,255,.07);color:var(--muted)">${completed.length}</span></h3><p class="sub" style="margin-top:4px">Finished work is kept aside so it never crowds your deadline list.</p></div>
+      <button class="btn sm" data-act="toggle-completed">${showCompleted?'🙈 Hide completed':'👁 Show completed'}</button>
+    </div>
+    ${showCompleted?(completed.length?table(completed,'rgba(61,220,151,.045)'):'<div class="empty">No completed orders yet.</div>'):''}
+  </div>`;
+  $('ordQ').oninput=e=>{orderFilter.q=e.target.value;renderOrders();$('ordQ').focus();};
+  $('ordStatus').onchange=e=>{orderFilter.status=e.target.value;renderOrders();};
+  $('ordSort').onchange=e=>{orderFilter.sort=e.target.value;renderOrders();};
+}
+function openOrderDetail(id){
+  const o=DB.orders.find(x=>x.id===id);if(!o)return;
+  const total=Math.max(0,orderTotal(o)-(+o.discount||0)),paid=paidFor(o.id),bal=Math.max(0,total-paid);
+  const pays=DB.payments.filter(p=>p.orderId===o.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  openModal('Order '+esc(o.orderNo),`
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">${pill(o.status)}${deadlinePill(o)}<span class="muted small">Deadline: ${dateFmt(o.deadline)}</span></div>
+    <div class="grid cols2b">
+      <div>
+        <div class="detail-row"><span>Customer</span><b>${esc(custName(o.customerId))}</b></div>
+        ${o.channel?`<div class="detail-row"><span>Channel</span><b>${esc(o.channel)}</b></div>`:''}
+        ${o.mobile?`<div class="detail-row"><span>Mobile</span><b>${esc(o.mobile)}</b></div>`:''}
+        ${o.paymentMode?`<div class="detail-row"><span>Payment Mode (sheet)</span><b>${esc(o.paymentMode)}</b></div>`:''}
+        ${o.dispatchRef?`<div class="detail-row"><span>Dispatch Ref</span><b>${esc(o.dispatchRef)}</b></div>`:''}
+        <div class="detail-row"><span>Inquiry Date</span><b>${dateFmt(o.inquiryDate)}</b></div>
+        <div class="detail-row"><span>Order Date</span><b>${dateFmt(o.orderDate)}</b></div>
+        <div class="detail-row"><span>Deadline</span><b>${dateFmt(o.deadline)}</b></div>
+        <div class="detail-row"><span>Grand Total</span><b>${money(total)}</b></div>
+        <div class="detail-row"><span>Received</span><b style="color:var(--green)">${money(paid)}</b></div>
+        <div class="detail-row"><span>Balance</span><b style="color:var(--gold)">${money(bal)}</b></div>
+        <div style="margin-top:12px"><label>Notes / Edit Note</label><textarea id="odNotes" style="min-height:56px" placeholder="Design details, requirements, internal remarks…">${esc(o.notes||'')}</textarea>
+          <button class="btn sm grn" data-act="save-note" data-id="${o.id}" style="margin-top:6px">💾 Save Note</button></div>
+        <div style="margin-top:12px"><label>Change Status</label><select id="odStatus">${STATUSES.map(s=>`<option ${o.status===s.k?'selected':''}>${s.k}</option>`).join('')}</select></div>
+        <div style="margin-top:10px"><label>Change Deadline</label><input type="date" id="odDeadline" value="${o.deadline||''}" /></div>
+      </div>
+      <div>
+        <div class="sec-title" style="margin-top:0">Items</div>
+        <table><thead><tr><th>Item</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead><tbody>${(o.items||[]).map(i=>`<tr><td class="small">${esc(i.p)}<br><small class="dim">${esc(i.s)}</small></td><td class="num">${money(i.rate)}</td><td class="num">${i.qty}</td><td class="num rate">${money(i.rate*i.qty)}</td></tr>`).join('')}</tbody></table>
+        <div class="sec-title">Payments</div>
+        ${pays.length?pays.map(p=>`<div class="detail-row"><span>${dateFmt(p.date)} · ${esc(p.type)} · ${esc(p.mode)}</span><b style="color:var(--green)">${money(p.amount)}</b></div>`).join(''):'<div class="small muted">No payments recorded.</div>'}
+        <div class="sec-title">Timeline</div>
+        <div class="timeline">${(o.timeline||[]).slice().reverse().map(t=>`<div class="t">${esc(t.text)}<small>${dateFmt(t.date)}</small></div>`).join('')}</div>
+      </div>
+    </div>`,
+    `<button class="btn red" data-act="delete-order" data-id="${o.id}">Delete</button>
+     <button class="btn" data-act="view-customer" data-id="${o.customerId}">👤 Customer</button>
+     <button class="btn" data-act="customer-edit" data-id="${o.customerId}">✏️ Edit Customer</button>
+     <button class="btn" data-act="edit-order" data-id="${o.id}">Edit</button>
+     <button class="btn" data-act="print-order" data-id="${o.id}">🖨️ Invoice</button>
+     <button class="btn vio" data-act="pay-order" data-id="${o.id}">+ Payment</button>
+     <button class="btn" data-act="wa-menu" data-id="${o.id}">📲 Message</button>
+     <button class="btn pri" data-act="close-modal">Done</button>`,false);
+  $('odStatus').onchange=e=>{setStatus(o.id,e.target.value);openOrderDetail(o.id);};
+  $('odDeadline').onchange=e=>{o.deadline=e.target.value;persist('orders');toast('Deadline updated ✓');refresh();openOrderDetail(o.id);};
+}
+function setStatus(id,status){
+  const o=DB.orders.find(x=>x.id===id);if(!o||o.status===status)return;
+  o.status=status;o.timeline.push({date:today(),text:'Status changed to '+status});persist('orders');toast('Status → '+status);refresh();if((status==='Delivered'||status==='Completed')&&orderMobile(o))openWhatsApp(id,'delivered');
+}
+/* ============================================================
+   WHATSAPP — click-to-chat messages (opens WhatsApp with text ready)
+   ============================================================ */
+function orderMobile(o){return String((o&&(o.mobile||(DB.customers.find(c=>c.id===o.customerId)||{}).phone))||'').replace(/\D/g,'');}
+function waMessage(o,type,opts){
+  const total=Math.max(0,orderTotal(o)-(+o.discount||0)),paid=paidFor(o.id),bal=Math.max(0,total-paid);
+  const name=custName(o.customerId);
+  const items=(o.items||[]).map(i=>`• ${i.p} ${i.s} × ${i.qty} = ${money(i.rate*i.qty)}`).join('\n');
+  const head=`🖼️ *${DB.settings.business||'Glorious Graphics'}*\n`;
+  const foot=`\nThank you! Designed with love. Delivered with care.`;
+  if(type==='created')return `🖼️ *GLORIOUS GRAPHICS*\n*ORDER CONFIRMATION*\n\nDear *${name}*,\n\nThank you for choosing Glorious Graphics!\n\nYour order has been successfully registered. Here are your order details:\n\n━━━━━━━━━━━━━━━━━━\n📋 *ORDER DETAILS*\n\n*Order ID:* ${o.orderNo}\n*Customer:* ${name}\n\n${items}\n\n━━━━━━━━━━━━━━━━━━\n💰 *PAYMENT SUMMARY*\n\n*Order Total:* ${money(total)}\n*Advance Paid:* ${money(paid)}\n*Balance Due:* ${money(bal)}\n\n📅 *Expected Delivery:* ${dateFmt(o.deadline)||'—'}\n\n━━━━━━━━━━━━━━━━━━\n\nYour order is now registered with us. We will keep you updated on its progress.\n\nThank you for trusting *Glorious Graphics*.\n\n*Creative Printing. Quality Delivery.*\n📞 We're always happy to assist you.`;
+  if(type==='payment'){
+    const pays=DB.payments.filter(p=>p.orderId===o.id),last=pays[pays.length-1];
+    const rec=+(opts&&opts.amount)||(last?+last.amount||0:0),prev=Math.max(0,paid-rec);
+    const note=bal>0?`Your remaining balance of *${money(bal)}* is still pending.`:'✅ Your order is now fully paid. Thank you!';
+    return `🖼️ *GLORIOUS GRAPHICS*\n*PAYMENT RECEIPT*\n\nDear *${name}*,\n\nWe have successfully received your payment. Thank you!\n\n━━━━━━━━━━━━━━━━━━\n📋 *PAYMENT DETAILS*\n\n*Order ID:* ${o.orderNo}\n*Customer:* ${name}\n\n💰 *Payment Summary*\n\n*Order Total:* ${money(total)}\n*Previous Paid:* ${money(prev)}\n*Amount Received:* ${money(rec)}\n*Total Paid:* ${money(paid)}\n\n*Remaining Balance:* ${money(bal)}\n\n━━━━━━━━━━━━━━━━━━\n\n${note}\n\nWe appreciate your business and continued trust in Glorious Graphics.\n\n*Thank you for choosing us!*`;
+  }
+  if(type==='due')return `🖼️ *GLORIOUS GRAPHICS*\n*PAYMENT REMINDER*\n\nDear *${name}*,\n\nThis is a friendly reminder regarding the outstanding payment for your order.\n\n━━━━━━━━━━━━━━━━━━\n📋 *ORDER DETAILS*\n\n*Order ID:* ${o.orderNo}\n*Customer:* ${name}\n\n💰 *PAYMENT SUMMARY*\n\n*Order Total:* ${money(total)}\n*Amount Paid:* ${money(paid)}\n\n*Outstanding Balance:* ${money(bal)}\n\n📅 *Due Date:* ${dateFmt(o.deadline)||'—'}\n\n━━━━━━━━━━━━━━━━━━\n\nWe kindly request you to arrange the pending payment at your convenience.\n\nIf you have already made the payment, please share the transaction details so we can update our records.\n\nThank you for your cooperation and continued support.\n\n*GLORIOUS GRAPHICS*\n*Designed with love. Delivered with care.*`;
+  if(type==='delivered')return head+`🎉 *ORDER DELIVERED*\nOrder: ${o.orderNo}\nCustomer: ${name}\n${items}\n\nTotal: ${money(total)}\nPaid: ${money(paid)}${bal>0?`\nBalance: ${money(bal)}`:''}\nYour order is ready/delivered.${foot}`;
+  return head+`🧾 *ORDER DETAILS*\nOrder: ${o.orderNo}\nCustomer: ${name}\n${items}\n\nTotal: ${money(total)}\nPaid: ${money(paid)}\nBalance: ${money(bal)}${foot}`;
+}
+function openWhatsApp(id,type,opts){
+  const o=DB.orders.find(x=>x.id===id);if(!o)return;
+  const mob=orderMobile(o);
+  openModal('📲 WhatsApp Message',`
+    ${mob?'':`<div class="break" style="color:var(--red)">No mobile number saved for this customer. Add one in Customer details first.</div>`}
+    <div class="detail-row"><span>To</span><b>${esc(mob||'—')}</b><span>Order</span><b>${esc(o.orderNo)}</b></div>
+    <div class="field" style="margin-top:12px"><label>Edit this message before sending (custom message)</label><textarea id="waText" style="min-height:230px">${esc(waMessage(o,type||'receipt',opts))}</textarea></div>
+    <div class="small muted">This opens WhatsApp with the message ready to send — the app cannot send messages automatically.</div>`,
+    `<button class="btn" data-act="copy-wa">📋 Copy</button><button class="btn" data-act="close-modal">Cancel</button><button class="btn grn" id="waOpen">📲 Open WhatsApp</button>`,true);
+  $('waOpen').onclick=()=>{
+    if(!mob){toast('Add a mobile number first','err');return;}
+    const url='https://wa.me/'+mob+'?text='+encodeURIComponent($('waText').value);
+    const win=window.open(url,'_blank','noopener');
+    if(!win){const a=document.createElement('a');a.href=url;a.target='_blank';a.click();}
+    closeModal();toast('WhatsApp opened ✓');
+  };
+}
+function waMenu(id){
+  openModal('📲 Send WhatsApp Message',`<div class="grid" style="gap:8px">
+    <button class="btn" data-act="wa-send" data-id="${id}" data-type="created">🧾 Order Confirmation / Receipt</button>
+    <button class="btn" data-act="wa-send" data-id="${id}" data-type="payment">💰 Payment In</button>
+    <button class="btn" data-act="wa-send" data-id="${id}" data-type="due">🔔 Payment Due</button>
+    <button class="btn" data-act="wa-send" data-id="${id}" data-type="delivered">🎉 Order Delivered</button>
+  </div>`,`<button class="btn" data-act="close-modal">Cancel</button>`,true);
+}
+function printInvoice(id){
+  const o=DB.orders.find(x=>x.id===id);if(!o)return;
+  const s=DB.settings,total=Math.max(0,orderTotal(o)-(+o.discount||0)),paid=paidFor(o.id);
+  $('printArea').innerHTML=`<h1>${esc(s.business)}</h1><p>${esc(s.address)} ${s.phone?'· '+esc(s.phone):''} ${s.gst?'· GST: '+esc(s.gst):''}</p><hr>
+   <h2>Invoice ${esc(o.orderNo)}</h2><p>Customer: <b>${esc(custName(o.customerId))}</b><br>Date: ${dateFmt(o.orderDate||o.inquiryDate)} · Deadline: ${dateFmt(o.deadline)}</p>
+   <table border="1" cellpadding="6" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><th>Item</th><th>Rate</th><th>Qty</th><th>Amount</th></tr>${(o.items||[]).map(i=>`<tr><td>${esc(i.p)} (${esc(i.s)})</td><td>${money(i.rate)}</td><td>${i.qty}</td><td>${money(i.rate*i.qty)}</td></tr>`).join('')}</table>
+   <h3 style="text-align:right;margin-top:14px">Total: ${money(total)}</h3><p style="text-align:right">Advance/Paid: ${money(paid)} &nbsp; <b>Balance: ${money(Math.max(0,total-paid))}</b></p>
+   <p style="margin-top:30px;font-size:11px">${esc(s.footer)}</p>`;
+  window.print();
+}
+
+/* ============================================================
+   CUSTOMERS (CRM)
+   ============================================================ */
+function renderCustomers(){
+  const rows=DB.customers.map(c=>{
+    const os=DB.orders.filter(o=>o.customerId===c.id&&o.status!=='Cancelled');
+    return {...c,orders:os.length,spend:os.reduce((a,o)=>a+orderTotal(o),0),due:os.reduce((a,o)=>a+balanceOf(o),0),last:os.map(o=>o.inquiryDate).sort().pop()};
+  }).sort((a,b)=>String(b.last||'').localeCompare(String(a.last||'')));
+  $('view-customers').innerHTML=`
+  <div class="pagehead"><div><h1>Customers (CRM)</h1><p>${DB.customers.length} customers · click a name to see their full history.</p></div>
+    <button class="btn pri" data-act="customer-new">+ Add Customer</button></div>
+  <div class="panel">${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th class="num">Orders</th><th class="num">Total Business</th><th class="num">Balance Due</th><th>Last Order</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr>
+    <td><b style="cursor:pointer" data-act="view-customer" data-id="${c.id}">${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td class="num">${c.orders}</td><td class="num">${money(c.spend)}</td><td class="num" style="color:${c.due>0?'var(--gold)':'var(--dim)'}">${money(c.due)}</td><td class="muted small">${dateFmt(c.last)}</td>
+    <td><button class="btn sm" data-act="view-customer" data-id="${c.id}">View</button> <button class="btn sm red" data-act="customer-delete" data-id="${c.id}">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No customers yet. Create one with a new inquiry or add manually.</div>'}</div>`;
+}
+function customerModal(id){
+  const c=id?DB.customers.find(x=>x.id===id):null;
+  openModal(c?'Edit Customer':'Add Customer',`
+    <div class="form-grid">
+      <div class="field"><label>Name *</label><input id="cmName" value="${esc(c?c.name:'')}" /></div>
+      <div class="field"><label>Phone</label><input id="cmPhone" value="${esc(c?c.phone||'':'')}" /></div>
+      <div class="field"><label>Email</label><input id="cmEmail" value="${esc(c?c.email||'':'')}" /></div>
+      <div class="field"><label>GST No.</label><input id="cmGst" value="${esc(c?c.gst||'':'')}" /></div>
+      <div class="field full"><label>Address</label><input id="cmAddr" value="${esc(c?c.address||'':'')}" /></div>
+      <div class="field full"><label>Notes</label><textarea id="cmNotes">${esc(c?c.notes||'':'')}</textarea></div>
+    </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="cmSave">Save Customer</button>`,true);
+  $('cmSave').onclick=()=>{
+    const name=$('cmName').value.trim();if(!name){toast('Name is required','err');return;}
+    const data={name,phone:$('cmPhone').value.trim(),email:$('cmEmail').value.trim(),gst:$('cmGst').value.trim(),address:$('cmAddr').value.trim(),notes:$('cmNotes').value.trim()};
+    if(c)Object.assign(c,data);else DB.customers.push({id:uid(),createdAt:today(),...data});
+    persist('customers');closeModal();toast('Customer saved ✓');refresh();
+  };
+}
+function customerDetail(id){
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  const os=DB.orders.filter(o=>o.customerId===id).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const pays=DB.payments.filter(p=>p.customerId===id);
+  openModal('Customer · '+esc(c.name),`
+    <div class="detail-row"><span>Phone</span><b>${esc(c.phone||'—')}</b></div>
+    <div class="detail-row"><span>Email</span><b>${esc(c.email||'—')}</b></div>
+    <div class="detail-row"><span>Address</span><b>${esc(c.address||'—')}</b></div>
+    ${c.notes?`<div class="detail-row"><span>Notes</span><b>${esc(c.notes)}</b></div>`:''}
+    <div class="sec-title">Orders (${os.length})</div>
+    ${os.length?`<table><thead><tr><th>Order</th><th>Status</th><th>Deadline</th><th class="num">Total</th><th class="num">Balance</th></tr></thead><tbody>${os.map(o=>`<tr style="cursor:pointer" data-act="view-order" data-id="${o.id}"><td><b>${esc(o.orderNo)}</b></td><td>${pill(o.status)}</td><td>${deadlinePill(o)}</td><td class="num">${money(orderTotal(o))}</td><td class="num">${money(balanceOf(o))}</td></tr>`).join('')}</tbody></table>`:'<div class="small muted">No orders yet.</div>'}
+    <div class="sec-title">Payments (${pays.length})</div>
+    ${pays.length?pays.map(p=>`<div class="detail-row"><span>${dateFmt(p.date)} · ${esc(p.type)}</span><b style="color:var(--green)">${money(p.amount)}</b></div>`).join(''):'<div class="small muted">No payments.</div>'}`,
+    `<button class="btn" data-act="customer-edit" data-id="${id}">Edit</button><button class="btn pri" data-act="close-modal">Done</button>`,false);
+}
+
+/* ============================================================
+   CASHFLOW
+   ============================================================ */
+let cfMonth='';
+function cashRows(){
+  const inM=d=>!cfMonth||String(d||'').slice(0,7)===cfMonth;
+  return [
+    ...DB.payments.filter(p=>inM(p.date)).map(p=>({kind:'payment',id:p.id,date:p.date,type:p.type,ref:p.orderId?(DB.orders.find(o=>o.id===p.orderId)?.orderNo||'—'):'—',party:custName(p.customerId),mode:p.mode,in:+p.amount,out:0,note:p.note||''})),
+    ...DB.sales.filter(s=>inM(s.date)).map(s=>({kind:'sale',id:s.id,date:s.date,type:'POS Sale',ref:s.billNo,party:custName(s.customerId)||'Walk-in',mode:s.mode,in:+s.total,out:0,note:''})),
+    ...DB.expenses.filter(e=>inM(e.date)).map(e=>({kind:'expense',id:e.id,date:e.date,type:'Expense',ref:e.category,party:'—',mode:e.mode,in:0,out:+e.amount,note:e.description||''}))
+  ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function renderCashflow(){
+  const rows=cashRows(),totIn=rows.reduce((a,r)=>a+r.in,0),totOut=rows.reduce((a,r)=>a+r.out,0);
+  const months=[...new Set([...DB.payments.map(p=>p.date),...DB.sales.map(s=>s.date),...DB.expenses.map(e=>e.date),today()].filter(Boolean).map(d=>String(d).slice(0,7)))].sort().reverse();
+  $('view-cashflow').innerHTML=`
+  <div class="pagehead"><div><h1>Cashflow</h1><p>Every rupee in and out — advances, balance payments, POS sales and expenses.</p></div>
+    <div class="quick"><button class="btn pri" data-act="expense-new">+ Add Expense</button><button class="btn" data-act="export-cash">⬇️ Export CSV</button></div></div>
+  <div class="grid kpis">
+    <div class="panel kpi g"><div class="lab">Money In</div><div class="val">${money(totIn)}</div></div>
+    <div class="panel kpi r"><div class="lab">Money Out</div><div class="val">${money(totOut)}</div></div>
+    <div class="panel kpi y"><div class="lab">Net Cashflow</div><div class="val">${money(totIn-totOut)}</div></div>
+    <div class="panel kpi v"><div class="lab">Transactions</div><div class="val">${rows.length}</div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="filters">
+    <select id="cfMonth"><option value="">All Time</option>${months.map(m=>`<option value="${m}" ${cfMonth===m?'selected':''}>${m}</option>`).join('')}</select>
+  </div>
+  ${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Party</th><th>Mode</th><th class="num">In (₹)</th><th class="num">Out (₹)</th><th>Note</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="muted">${dateFmt(r.date)}</td><td><span class="tag">${esc(r.type)}</span></td><td>${esc(r.ref)}</td><td>${esc(r.party)}</td><td class="muted small">${esc(r.mode||'—')}</td><td class="num" style="color:var(--green)">${r.in?money(r.in):'—'}</td><td class="num" style="color:var(--red)">${r.out?money(r.out):'—'}</td><td class="muted small">${esc(r.note)}</td><td>${session.role==='admin'?`<button class="btn sm" data-act="txn-edit" data-kind="${r.kind}" data-id="${r.id}">✏️</button> <button class="btn sm red" data-act="txn-delete" data-kind="${r.kind}" data-id="${r.id}">✕</button>`:'<span class="dim small">🔒</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No transactions recorded for this period.</div>'}
+  </div>`;
+  $('cfMonth').onchange=e=>{cfMonth=e.target.value;renderCashflow();};
+}
+function txnModal(kind,id){
+  const edit=!!id,list=kind==='payment'?DB.payments:kind==='expense'?DB.expenses:DB.sales,d=edit?list.find(x=>x.id===id):null;
+  const modes=['Cash','UPI','Bank Transfer','Card','Cheque'];
+  let body='';
+  if(kind==='payment'){
+    body=`<div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="txDate" value="${d?d.date:today()}" /></div>
+      <div class="field"><label>Amount (₹) *</label><input type="number" id="txAmt" min="0" value="${d?d.amount:''}" /></div>
+      <div class="field"><label>Type</label><select id="txType"><option ${d&&d.type==='Advance'?'selected':''}>Advance</option><option ${d&&d.type==='Balance'?'selected':''}>Balance</option></select></div>
+      <div class="field"><label>Mode</label><select id="txMode">${modes.map(m=>`<option ${d&&d.mode===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="field full"><label>Linked Order</label><select id="txOrder"><option value="">— None —</option>${DB.orders.map(o=>`<option value="${o.id}" ${d&&d.orderId===o.id?'selected':''}>${esc(o.orderNo)} · ${esc(custName(o.customerId))}</option>`).join('')}</select></div>
+      <div class="field full"><label>Note</label><input id="txNote" value="${esc(d?d.note||'':'')}" /></div>
+    </div>`;
+  }else if(kind==='expense'){
+    const cats=['Paper / Material','Ink / Consumables','Rent','Salary / Wages','Electricity','Transport','Marketing','Machine / Repair','Other'];
+    body=`<div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="txDate" value="${d?d.date:today()}" /></div>
+      <div class="field"><label>Amount (₹) *</label><input type="number" id="txAmt" min="0" value="${d?d.amount:''}" /></div>
+      <div class="field"><label>Category</label><select id="txCat">${cats.map(c=>`<option ${d&&d.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label>Mode</label><select id="txMode">${modes.slice(0,4).map(m=>`<option ${d&&d.mode===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="field full"><label>Description</label><input id="txDesc" value="${esc(d?d.description||'':'')}" /></div>
+    </div>`;
+  }else{
+    body=`<div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="txDate" value="${d?d.date:today()}" /></div>
+      <div class="field"><label>Amount (₹) *</label><input type="number" id="txAmt" min="0" value="${d?d.total:''}" /></div>
+      <div class="field"><label>Mode</label><select id="txMode">${modes.slice(0,4).map(m=>`<option ${d&&d.mode===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="field"><label>Bill No.</label><input id="txRef" value="${esc(d?d.billNo:'')}" /></div>
+    </div>`;
+  }
+  openModal((edit?'Edit':'Add')+' '+({payment:'Payment',expense:'Expense',sale:'POS Sale'}[kind]),body,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="txSave">Save</button>`,true);
+  $('txSave').onclick=()=>{
+    const amt=+$('txAmt').value||0;
+    if(amt<=0){toast('Enter a valid amount','err');return;}
+    const date=$('txDate').value||today(),mode=$('txMode').value;
+    if(d&&String(d.id).startsWith('imp-'))d.id=uid();
+    if(kind==='payment'){
+      const oid=$('txOrder').value;
+      const obj={date,amount:amt,mode,type:$('txType').value,orderId:oid,customerId:oid?(DB.orders.find(o=>o.id===oid)||{}).customerId:'',note:$('txNote').value.trim()};
+      if(d)Object.assign(d,obj);else DB.payments.push({id:uid(),...obj});persist('payments');
+    }else if(kind==='expense'){
+      const obj={date,amount:amt,mode,category:$('txCat').value,description:$('txDesc').value.trim()};
+      if(d)Object.assign(d,obj);else DB.expenses.push({id:uid(),...obj});persist('expenses');
+    }else{
+      const obj={date,mode,total:amt,subtotal:amt,billNo:$('txRef').value||uid()};
+      if(d)Object.assign(d,obj);else DB.sales.push({id:uid(),items:[],discount:0,customerId:'',...obj});persist('sales');
+    }
+    closeModal();toast('Transaction saved ✓');refresh();
+  };
+}
+function txnDelete(kind,id){
+  confirmBox('Delete this transaction? Cashflow totals will change.',()=>{
+    if(kind==='payment')DB.payments=DB.payments.filter(x=>x.id!==id);
+    else if(kind==='expense')DB.expenses=DB.expenses.filter(x=>x.id!==id);
+    else DB.sales=DB.sales.filter(x=>x.id!==id);
+    persist(kind==='payment'?'payments':kind==='expense'?'expenses':'sales');toast('Transaction deleted');refresh();
+  });
+}
+function expenseModal(){
+  openModal('Add Expense',`<div class="form-grid">
+    <div class="field"><label>Date</label><input type="date" id="exDate" value="${today()}" /></div>
+    <div class="field"><label>Category</label><select id="exCat"><option>Paper / Material</option><option>Ink / Consumables</option><option>Rent</option><option>Salary / Wages</option><option>Electricity</option><option>Transport</option><option>Marketing</option><option>Machine / Repair</option><option>Other</option></select></div>
+    <div class="field"><label>Amount (₹) *</label><input type="number" id="exAmt" min="0" /></div>
+    <div class="field"><label>Payment Mode</label><select id="exMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option></select></div>
+    <div class="field full"><label>Description</label><input id="exDesc" placeholder="e.g. 100 sheets of 300 GSM" /></div>
+  </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="exSave">Save Expense</button>`,true);
+  $('exSave').onclick=()=>{
+    const amt=+$('exAmt').value||0;if(amt<=0){toast('Enter a valid amount','err');return;}
+    DB.expenses.push({id:uid(),date:$('exDate').value||today(),category:$('exCat').value,amount:amt,mode:$('exMode').value,description:$('exDesc').value.trim()});
+    persist('expenses');closeModal();toast('Expense recorded ✓');refresh();
+  };
+}
+
+/* ============================================================
+   POS / COUNTER SALE
+   ============================================================ */
+let cart=[],posCustomer='';
+function directModal(){
+  openModal('Add Direct Sale Item',`<div class="form-grid">
+    <div class="field"><label>Item Name *</label><input id="dsName" placeholder="e.g. Lamination" /></div>
+    <div class="field"><label>Rate (₹) *</label><input type="number" id="dsRate" min="0" value="0" /></div>
+  </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="dsSave">Add Item</button>`,true);
+  $('dsSave').onclick=()=>{
+    const name=$('dsName').value.trim(),rate=+$('dsRate').value||0;
+    if(!name||rate<=0){toast('Item name and rate are required','err');return;}
+    DB.settings.directItems.push({id:uid(),name,rate});persist('settings');closeModal();toast('Direct item added ✓');renderPOS();
+  };
+}
+function renderPOS(){
+  $('view-pos').innerHTML=`
+  <div class="pagehead"><div><h1>POS / Counter Sale</h1><p>Fast walk-in billing — pick an item, set quantity, take payment. Every sale feeds cashflow.</p></div>
+    <button class="btn" data-act="pos-clear">Clear Cart</button></div>
+  <div class="panel" style="margin-bottom:14px;border-color:rgba(245,185,66,.35)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h3>⚡ Direct Sale — no deadline, no processing</h3><p class="sub">Passport photo, 4x6 print, A4 print. Tap once to add to the bill. Prices are editable.</p></div>
+      <button class="btn sm vio" data-act="direct-new">+ Add Direct Item</button>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+      ${directItems().map(x=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px;background:rgba(245,185,66,.06)">
+        <div style="display:flex;gap:6px;align-items:center"><button class="btn sm pri" data-act="direct-add" data-id="${x.id}" style="flex:1">${esc(x.name)}</button><button class="btn sm red" data-act="direct-delete" data-id="${x.id}">✕</button></div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:5px"><span class="small muted">Rate ₹</span><input type="number" min="0" value="${x.rate}" data-direct-rate="${x.id}" style="width:85px;padding:4px" /><span class="small muted">/ pc</span></div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="panel"><h3>Current Bill</h3><p class="sub">Tap a direct-sale item above, then set quantity and take payment.</p>
+      <div id="cartBox"></div>
+      <div class="sec-title">Bill Summary</div>
+      <div class="detail-row"><span>Subtotal</span><b id="posSub">₹0.00</b></div>
+      <div class="detail-row"><span>Discount (₹)</span><b><input type="number" id="posDisc" min="0" value="0" ${session.role==='admin'?'':'readonly'} style="width:100px;text-align:right;padding:5px;${session.role==='admin'?'':'opacity:.6'}" /></b></div>
+      <div class="detail-row"><span>Net Total</span><b class="qtotal" id="posTotal">₹0.00</b></div>
+      <div class="form-grid" style="margin-top:14px">
+        <div class="field"><label>Customer (optional)</label><select id="posCust"><option value="">Walk-in Customer</option>${DB.customers.map(c=>`<option value="${c.id}" ${posCustomer===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>Payment Mode</label><select id="posMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank Transfer</option></select></div>
+      </div>
+      <button class="btn pri" data-act="pos-complete" style="width:100%;padding:13px;font-size:14px">✓ Complete Sale</button>
+  </div>`;
+  $('posDisc').oninput=calcCart;
+  calcCart();
+}
+function posRows(hits){
+  return hits.length?hits.map((x,i)=>`<div class="detail-row" style="cursor:pointer" data-act="pos-add" data-key="${esc(x.c+'|'+x.p+'|'+x.s)}"><span>${esc(x.p)}<br><small class="dim">${esc(x.s)} · ${money(x.r)} / ${esc(x.u)}</small></span><b style="color:var(--gold)">+ Add</b></div>`).join(''):'<div class="empty">No matching item.</div>';
+}
+function addToCart(key){
+  const it=DB.catalog.find(x=>(x.c+'|'+x.p+'|'+x.s)===key);if(!it)return;
+  const found=cart.find(c=>c.key===key);
+  if(found)found.qty++;else cart.push({key,p:it.p,s:it.s,r:it.r,qty:1});
+  renderCart();
+}
+function renderCart(){
+  const box=$('cartBox');if(!box)return;
+  box.innerHTML=cart.length?`<table><thead><tr><th>Item</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th><th></th></tr></thead><tbody>${cart.map((c,i)=>`<tr>
+    <td class="small">${esc(c.p)}<br><small class="dim">${esc(c.s)}</small></td><td class="num">${money(c.r)}</td>
+    <td class="num"><input type="number" min="1" value="${c.qty}" data-cart-qty="${i}" style="width:54px;text-align:right;padding:4px" /></td>
+    <td class="num rate">${money(c.r*c.qty)}</td><td><button class="btn sm red" data-act="cart-remove" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Cart is empty — add items from the left.</div>';
+  calcCart();
+}
+function calcCart(){if(!$('posSub'))return;const sub=cart.reduce((a,c)=>a+c.r*c.qty,0),d=+$('posDisc').value||0;$('posSub').textContent=money(sub);$('posTotal').textContent=money(Math.max(0,sub-d));}
+function completeSale(){
+  if(!cart.length){toast('Cart is empty','err');return;}
+  const sub=cart.reduce((a,c)=>a+c.r*c.qty,0),disc=+$('posDisc').value||0,total=Math.max(0,sub-disc);
+  const cid=$('posCust').value||'',mode=$('posMode').value;
+  const sale={id:uid(),billNo:nextBillNo(),date:today(),customerId:cid,items:cart.map(c=>({p:c.p,s:c.s,rate:c.r,qty:c.qty,amount:c.r*c.qty})),subtotal:sub,discount:disc,total,mode};
+  DB.sales.push(sale);persist('sales');
+  cart=[];$('posDisc').value=0;posCustomer=cid;toast('Sale complete · '+sale.billNo);renderPOS();refresh();
+  openModal('Receipt · '+sale.billNo,receiptHTML(sale),`<button class="btn" data-act="close-modal">Close</button><button class="btn pri" data-act="print-receipt" data-id="${sale.id}">🖨️ Print Receipt</button>`,true);
+}
+function receiptHTML(s){
+  const b=DB.settings;
+  return `<div style="font-family:Consolas,monospace;font-size:13px;line-height:1.7">
+    <div style="text-align:center"><b style="font-size:16px">${esc(b.business)}</b><br><small>${esc(b.address)} ${b.phone?'· '+esc(b.phone):''}</small></div><hr>
+    <div>Bill: <b>${esc(s.billNo)}</b><br>Date: ${dateFmt(s.date)}<br>Customer: ${esc(custName(s.customerId)||'Walk-in')}<br>Mode: ${esc(s.mode)}</div><hr>
+    ${s.items.map(i=>`<div style="display:flex;justify-content:space-between"><span>${esc(i.p)} ×${i.qty}</span><span>${money(i.amount)}</span></div>`).join('')}<hr>
+    <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${money(s.subtotal)}</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Discount</span><span>${money(s.discount)}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:16px"><b><span>TOTAL</span><span>${money(s.total)}</span></b></div><hr>
+    <div style="text-align:center;font-size:11px">${esc(b.footer)}</div><div style="text-align:center;margin-top:8px">Thank you!</div></div>`;
+}
+function printReceipt(id){const s=DB.sales.find(x=>x.id===id);if(!s)return;$('printArea').innerHTML=receiptHTML(s);window.print();}
+
+/* ============================================================
+   CATALOG ADMIN
+   ============================================================ */
+let catQ='',catF='';
+function renderCatalogAdmin(){
+  const cats=[...new Set(DB.catalog.map(x=>x.c))];
+  $('view-catalog').innerHTML=`
+  <div class="pagehead"><div><h1>Price Catalog</h1><p>${DB.catalog.length} items from your master price list. Edit rates here — quotes &amp; POS use them instantly.</p></div>
+    <div class="quick"><button class="btn pri" data-act="catalog-new">+ Add Item</button><button class="btn" data-act="export-catalog">⬇️ Export CSV</button></div></div>
+  <div class="panel"><div class="filters">
+    <input id="catQ" placeholder="🔍 Search product / size / category" value="${esc(catQ)}" autocomplete="off" />
+    <select id="catF"><option value="">All Categories</option>${cats.map(c=>`<option ${catF===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  </div>
+  <div id="catTable"></div></div>`;
+  $('catQ').oninput=e=>{catQ=e.target.value;renderCatalogTable();};
+  $('catF').onchange=e=>{catF=e.target.value;renderCatalogTable();};
+  renderCatalogTable();
+}
+function renderCatalogTable(){
+  const box=$('catTable');if(!box)return;
+  const q=catQ.trim().toLowerCase();
+  const rows=DB.catalog.filter(x=>(!catF||x.c===catF)&&(!q||(x.c+' '+x.p+' '+x.s).toLowerCase().includes(q)));
+  box.innerHTML=rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Category</th><th>Product</th><th>Size / Spec</th><th class="num">Rate (₹)</th><th>Pricing Unit</th><th></th></tr></thead><tbody>${rows.map(x=>{const i=DB.catalog.indexOf(x);return `<tr><td><span class="tag">${esc(x.c)}</span></td><td>${esc(x.p)}</td><td>${esc(x.s)}</td><td class="num rate">${money(x.r)}</td><td class="muted">${esc(x.u)}</td>
+    <td><button class="btn sm" data-act="catalog-edit" data-i="${i}">Edit</button> <button class="btn sm red" data-act="catalog-delete" data-i="${i}">✕</button></td></tr>`;}).join('')}</tbody></table></div>`:'<div class="empty">No items found.</div>';
+}
+function catalogModal(i){
+  const x=i>=0?DB.catalog[i]:null;
+  openModal(x?'Edit Catalog Item':'Add Catalog Item',`<div class="form-grid">
+    <div class="field"><label>Category</label><input id="cgC" value="${esc(x?x.c:'')}" placeholder="e.g. PHOTO FRAME" /></div>
+    <div class="field"><label>Product</label><input id="cgP" value="${esc(x?x.p:'')}" /></div>
+    <div class="field"><label>Size / Spec</label><input id="cgS" value="${esc(x?x.s:'')}" /></div>
+    <div class="field"><label>Rate (₹) *</label><input type="number" id="cgR" min="0" value="${x?x.r:''}" /></div>
+    <div class="field full"><label>Pricing Unit</label><select id="cgU">${['Per Piece','Per Sheet','Per Sq.Ft'].map(u=>`<option ${x&&x.u===u?'selected':''}>${u}</option>`).join('')}</select></div>
+  </div>`,`<button class="btn" data-act="close-modal">Cancel</button><button class="btn pri" id="cgSave">Save Item</button>`,true);
+  $('cgSave').onclick=()=>{
+    const data={c:$('cgC').value.trim().toUpperCase()||'GENERAL',p:$('cgP').value.trim(),s:$('cgS').value.trim(),r:+$('cgR').value||0,u:$('cgU').value};
+    if(!data.p||data.r<=0){toast('Product and rate are required','err');return;}
+    if(x)DB.catalog[i]=data;else DB.catalog.push(data);
+    persist('catalog');closeModal();toast('Catalog saved ✓');renderCatalogAdmin();
+  };
+}
+
+/* ============================================================
+   SETTINGS / DATA
+   ============================================================ */
+function applyFavicon(){
+  let l=document.getElementById('appFavicon');
+  if(!l){l=document.createElement('link');l.id='appFavicon';l.rel='icon';document.head.appendChild(l);}
+  l.href=DB.settings.favicon||('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23bd9400"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="%233a2500">G</text></svg>');
+}
+function renderSettings(){
+  const s=DB.settings,admin=session.role==='admin';
+  const backups=Object.keys(localStorage).filter(k=>k.indexOf('gg2_backup_')===0).sort().reverse();
+  $('view-settings').innerHTML=`
+  <div class="pagehead"><div><h1>Settings &amp; Data</h1><p>Business details, users, branding and daily backups.</p></div></div>
+  <div class="grid cols2b">
+    <div class="panel"><h3>Business Details</h3><p class="sub">Appears on invoices and receipts</p>
+      <div class="form-grid">
+        <div class="field"><label>Business Name</label><input id="stBiz" value="${esc(s.business)}" /></div>
+        <div class="field"><label>Phone</label><input id="stPhone" value="${esc(s.phone)}" /></div>
+        <div class="field full"><label>Address</label><input id="stAddr" value="${esc(s.address)}" /></div>
+        <div class="field"><label>GST No.</label><input id="stGst" value="${esc(s.gst)}" /></div>
+        <div class="field"><label>UPI ID</label><input id="stUpi" value="${esc(s.upi)}" /></div>
+        <div class="field full"><label>Footer Note</label><input id="stFoot" value="${esc(s.footer)}" /></div>
+      </div><button class="btn pri" data-act="settings-save">Save Settings</button>
+    </div>
+    <div class="panel"><h3>🎨 Profile &amp; Favicon</h3><p class="sub">Admin only — personalise the software</p>
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
+        <div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ffe246,#bd9400);display:grid;place-items:center;font-size:28px">${s.profilePic?`<img src="${s.profilePic}" style="width:100%;height:100%;object-fit:cover" />`:'🧑'}</div>
+        <div><div class="small muted">Current profile picture</div><button class="btn sm" data-act="pick-profile">📷 Change Profile Picture</button></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px">
+        <div style="width:48px;height:48px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden">${s.favicon?`<img src="${s.favicon}" style="width:100%;height:100%;object-fit:contain" />`:'🖼️'}</div>
+        <div><div class="small muted">Browser tab icon (favicon)</div><button class="btn sm" data-act="pick-favicon">⭐ Change Favicon</button></div>
+      </div>
+      <input type="file" id="profileInput" accept="image/*" style="display:none" />
+      <input type="file" id="faviconInput" accept="image/*" style="display:none" />
+      <div class="small muted">Images are stored inside this browser. Use a small square image (PNG/JPG) for best results.</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h3>👥 Users &amp; Access</h3><p class="sub" style="margin:0">Admin can add users, set their role and reset passwords.</p></div>
+      <div class="quick"><button class="btn" data-act="change-password">🔒 Change My Password</button>${admin?'<button class="btn pri" data-act="user-new">+ Add User</button>':''}</div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th>${admin?'<th></th>':''}</tr></thead><tbody>${DB.users.map(u=>`<tr><td>${esc(u.name)}${u.id===session.userId?' <span class="tag">you</span>':''}</td><td>${esc(u.email)}</td><td>${u.role==='admin'?'<span class="pill" style="background:rgba(245,185,66,.15);color:#9a7700">Admin</span>':'<span class="pill" style="background:rgba(94,200,255,.14);color:#2d6ca8">User</span>'}</td><td class="muted small">${dateFmt(u.createdAt)}</td>${admin?`<td><button class="btn sm" data-act="user-edit" data-id="${u.id}">Edit</button> <button class="btn sm red" data-act="user-delete" data-id="${u.id}">✕</button></td>`:''}</tr>`).join('')}</tbody></table></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>💾 Daily Auto Backup</h3><p class="sub">A full copy of your data is saved automatically once every day (last 7 days kept).</p>
+    <div class="detail-row"><span>Last automatic backup</span><b>${s.lastAutoBackup?dateFmt(s.lastAutoBackup):'Not yet'}</b></div>
+    <div class="quick" style="margin-top:10px"><button class="btn vio" data-act="backup">⬇️ Download Backup Now</button><button class="btn" data-act="restore">📂 Restore From File</button></div>
+    ${backups.length?`<div class="tbl-wrap short" style="margin-top:12px"><table><thead><tr><th>Backup Date</th><th>Size</th><th></th></tr></thead><tbody>${backups.map(k=>`<tr><td>${dateFmt(k.replace('gg2_backup_',''))}</td><td class="muted small">${(localStorage.getItem(k)||'').length} chars</td><td><button class="btn sm" data-act="download-backup" data-key="${k}">⬇️ Download</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No automatic backups yet — one will be created when you next open the app on a new day.</div>'}
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>Data &amp; Exports</h3>
+    <div class="quick"><button class="btn" data-act="export-orders">⬇️ Orders CSV</button><button class="btn" data-act="export-cash">⬇️ Cashflow CSV</button><button class="btn" data-act="export-catalog">⬇️ Catalog CSV</button><button class="btn red" data-act="reset">⚠️ Clear All Business Data</button></div>
+    <div class="small muted" style="margin-top:12px;line-height:1.7"><b>Storage counts:</b><br>Catalog: ${DB.catalog.length} · Customers: ${DB.customers.length} · Orders: ${DB.orders.length}<br>Payments: ${DB.payments.length} · POS Sales: ${DB.sales.length} · Expenses: ${DB.expenses.length} · Users: ${DB.users.length}</div>
+  </div>`;
+  $('profileInput').onchange=e=>readImage(e,id=>{DB.settings.profilePic=id;persist('settings');applyRoleUI();renderSettings();toast('Profile picture updated ✓');});
+  $('faviconInput').onchange=e=>readImage(e,id=>{DB.settings.favicon=id;persist('settings');applyFavicon();renderSettings();toast('Favicon updated ✓');});
+}
+function readImage(e,cb){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');}
+function backup(){download('glorious-graphics-backup-'+today()+'.json',JSON.stringify(Object.fromEntries(Object.keys(K).map(k=>[k,DB[k]])),null,2),'application/json');toast('Backup downloaded ✓');}
+function restore(){const f=$('fileInput');f.value='';f.onchange=()=>{
+  const file=f.files[0];if(!file)return;
+  const rd=new FileReader();rd.onload=()=>{
+    try{const d=JSON.parse(rd.result);Object.keys(K).forEach(k=>{if(d[k]!==undefined){DB[k]=d[k];persist(k);}});toast('Backup restored ✓');renderAll();}
+    catch(e){toast('Invalid backup file','err');}
+  };rd.readAsText(file);
+};f.click();}
+function exportOrders(){download('orders-'+today()+'.csv',csv([['Order No','Customer','Status','Inquiry Date','Order Date','Deadline','Total','Received','Balance','Items','Notes'],...DB.orders.map(o=>[o.orderNo,custName(o.customerId),o.status,o.inquiryDate,o.orderDate,o.deadline,Math.max(0,orderTotal(o)-(+o.discount||0)),paidFor(o.id),balanceOf(o),(o.items||[]).map(i=>`${i.p} ${i.s} @${i.rate} x${i.qty}`).join('; '),o.notes||''])]),'text/csv');toast('Orders exported ✓');}
+function exportCash(){download('cashflow-'+today()+'.csv',csv([['Date','Type','Reference','Party','Mode','In','Out','Note'],...cashRows().map(r=>[r.date,r.type,r.ref,r.party,r.mode,r.in,r.out,r.note])]),'text/csv');toast('Cashflow exported ✓');}
+function exportCatalog(){download('catalog-'+today()+'.csv',csv([['Category','Product','Size / Spec','Rate','Unit'],...DB.catalog.map(x=>[x.c,x.p,x.s,x.r,x.u])]),'text/csv');toast('Catalog exported ✓');}
+
+/* ============================================================
+   GLOBAL SEARCH + NAVIGATION
+   ============================================================ */
+let activeView='dashboard';
+function nav(v){
+  activeView=v;
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  const titles={dashboard:'Dashboard',inquiry:'New Inquiry / Order',orders:'Orders & Deadlines',customers:'Customers (CRM)',cashflow:'Cashflow',pos:'POS / Counter Sale',catalog:'Price Catalog',settings:'Settings & Data'};
+  $('pageTitle').textContent=titles[v]||v;
+  renderView(v);window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderView(v){
+  ({dashboard:renderDashboard,inquiry:()=>{if(!$('view-inquiry').innerHTML.trim())openEditor();},orders:renderOrders,customers:renderCustomers,cashflow:renderCashflow,pos:renderPOS,catalog:renderCatalogAdmin,settings:renderSettings}[v]||(()=>{}))();
+}
+function refresh(){renderView(activeView);renderDashboard();}
+function renderAll(){Object.keys(K).forEach(()=>{});renderDashboard();renderView(activeView);}
+function globalSearch(q){
+  const box=$('searchResults');q=q.trim().toLowerCase();
+  if(!q){box.className='results';return;}
+  const ord=DB.orders.filter(o=>(o.orderNo+' '+custName(o.customerId)+' '+(o.items||[]).map(i=>i.p).join(' ')).toLowerCase().includes(q)).slice(0,6);
+  const cus=DB.customers.filter(c=>(c.name+' '+(c.phone||'')).toLowerCase().includes(q)).slice(0,5);
+  const cat=DB.catalog.filter(x=>(x.c+' '+x.p+' '+x.s).toLowerCase().includes(q)).slice(0,5);
+  const html=[...ord.map(o=>`<div class="r" data-act="view-order" data-id="${o.id}">📦 ${esc(o.orderNo)} · ${esc(custName(o.customerId))}<small>${esc(o.status)} · ${dateFmt(o.deadline)}</small></div>`),
+    ...cus.map(c=>`<div class="r" data-act="view-customer" data-id="${c.id}">👥 ${esc(c.name)}<small>${esc(c.phone||'')}</small></div>`),
+    ...cat.map(x=>`<div class="r" data-act="search-catalog" data-key="${esc(x.c+'|'+x.p+'|'+x.s)}">📋 ${esc(x.p)}<small>${esc(x.s)} · ${money(x.r)}</small></div>`)].join('');
+  box.innerHTML=html||'<div class="r muted">No results found</div>';box.className='results show';
+}
+function loadCatalogToEditor(key){
+  const x=DB.catalog.find(i=>(i.c+'|'+i.p+'|'+i.s)===key);if(!x)return;
+  if(activeView!=='inquiry'){openEditor();nav('inquiry');}
+  editor.items.push({c:x.c,p:x.p,s:x.s,u:x.u,rate:x.r,qty:1});renderEditorItems();calcEditor();toast('Item added to quote ✓');
+}
+
+/* ============================================================
+   GLOBAL EVENT DELEGATION
+   ============================================================ */
+function dispatchAct(a,el,e,id){
+  switch(a){
+    case 'nav':nav(el.dataset.view);break;
+    case 'new-editor':openEditor();nav('inquiry');break;
+    case 'edit-order':closeModal();openEditor(id);nav('inquiry');break;
+    case 'view-order':closeModal();nav('orders');openOrderDetail(id);break;
+    case 'delete-order':confirmBox('Delete this order and its timeline? Payments stay in cashflow.',()=>{DB.orders=DB.orders.filter(o=>o.id!==id);persist('orders');closeModal();toast('Order deleted');refresh();});break;
+    case 'print-order':printInvoice(id);break;
+    case 'pay-order':closeModal();openAdvanceModal(id,true);break;
+    case 'wa-menu':waMenu(id);break;
+    case 'wa-send':closeModal();openWhatsApp(id,el.dataset.type);break;
+    case 'copy-wa':{const t=$('waText');if(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>toast('Message copied ✓')).catch(()=>toast('Copy failed','err'));else{try{const tmp=document.createElement('textarea');tmp.value=t.value;document.body.appendChild(tmp);tmp.select();if(document.execCommand)document.execCommand('copy');tmp.remove();}catch(e){}toast('Message copied ✓');}}break;}
+    case 'txn-edit':txnModal(el.dataset.kind,id);break;
+    case 'txn-delete':txnDelete(el.dataset.kind,id);break;
+    case 'save-note':{const o=DB.orders.find(x=>x.id===id);if(o){o.notes=$('odNotes').value;o.timeline.push({date:today(),text:'Note updated'});persist('orders');toast('Note saved ✓');refresh();openOrderDetail(id);}break;}
+    case 'toggle-completed':showCompleted=!showCompleted;renderOrders();break;
+    case 'growth-range':growthRange=el.dataset.range;renderDashboard();break;
+    case 'customer-new':customerModal(null);break;
+    case 'customer-edit':closeModal();customerModal(id);break;
+    case 'view-customer':closeModal();nav('customers');customerDetail(id);break;
+    case 'customer-delete':confirmBox('Delete this customer? Existing orders will remain.',()=>{DB.customers=DB.customers.filter(c=>c.id!==id);persist('customers');toast('Customer deleted');refresh();});break;
+    case 'expense-new':expenseModal();break;
+    case 'pos-add':addToCart(el.dataset.key);break;
+    case 'direct-add':{const x=directItems().find(i=>i.id===el.dataset.id);if(x){cart.push({key:'direct|'+x.id,p:x.name,s:'Direct Sale',r:x.rate,qty:1});renderCart();toast(x.name+' added ✓');}break;}
+    case 'direct-delete':confirmBox('Remove this direct sale item?',()=>{DB.settings.directItems=directItems().filter(i=>i.id!==el.dataset.id);persist('settings');renderPOS();toast('Item removed');});break;
+    case 'direct-new':directModal();break;
+    case 'cart-remove':cart.splice(+el.dataset.i,1);renderCart();break;
+    case 'pos-clear':cart=[];$('posDisc').value=0;renderCart();break;
+    case 'pos-complete':completeSale();break;
+    case 'print-receipt':printReceipt(id);break;
+    case 'catalog-new':catalogModal(-1);break;
+    case 'catalog-edit':catalogModal(+el.dataset.i);break;
+    case 'catalog-delete':confirmBox('Delete this catalog item?',()=>{DB.catalog.splice(+el.dataset.i,1);persist('catalog');toast('Item deleted');renderCatalogAdmin();});break;
+    case 'ed-add-selected':edAddSelected();break;
+    case 'ed-pick':{const x=DB.catalog.find(i=>(i.c+'|'+i.p+'|'+i.s)===el.dataset.key);$('edResults').className='results';$('edSearch').value='';if(x&&edIsSq(x)){edSetSelection(x);toast('Enter width & height, then add custom area','err');}else if(x){editor.items.push({c:x.c,p:x.p,s:x.s,u:x.u,rate:x.r,qty:1});renderEditorItems();calcEditor();}break;}
+    case 'ed-remove':editor.items.splice(+el.dataset.i,1);renderEditorItems();calcEditor();break;
+    case 'ed-manual':editor.items.push({c:'MANUAL',p:'Custom Item',s:'As required',u:'Per Piece',rate:0,qty:1});renderEditorItems();calcEditor();break;
+    case 'ed-save':saveEditor(false);break;
+    case 'ed-confirm':saveEditor(true);break;
+    case 'settings-save':Object.assign(DB.settings,{business:$('stBiz').value,phone:$('stPhone').value,address:$('stAddr').value,gst:$('stGst').value,upi:$('stUpi').value,footer:$('stFoot').value});persist('settings');toast('Settings saved ✓');break;
+    case 'backup':backup();break;
+    case 'restore':restore();break;
+    case 'download-backup':{const txt=localStorage.getItem(el.dataset.key)||'';download(el.dataset.key+'.json',txt,'application/json');toast('Backup downloaded ✓');break;}
+    case 'export-orders':exportOrders();break;
+    case 'export-cash':exportCash();break;
+    case 'export-catalog':exportCatalog();break;
+    case 'reset':confirmBox('Clear all business data? The price catalog and user accounts are kept. A backup is saved first.',()=>{dailyBackup();['customers','orders','payments','sales','expenses'].forEach(k=>{DB[k]=[];persist(k);});toast('Business data cleared');renderAll();});break;
+    case 'user-new':userModal(null);break;
+    case 'user-edit':userModal(id);break;
+    case 'user-delete':confirmBox('Delete this user?',()=>{const u=DB.users.find(x=>x.id===id);if(u&&u.role==='admin'&&DB.users.filter(x=>x.role==='admin').length<=1){toast('At least one admin must remain','err');return;}DB.users=DB.users.filter(x=>x.id!==id);persist('users');toast('User deleted');renderSettings();});break;
+    case 'change-password':changePasswordModal();break;
+    case 'pick-profile':$('profileInput').click();break;
+    case 'pick-favicon':$('faviconInput').click();break;
+    case 'search-catalog':$('searchResults').className='results';loadCatalogToEditor(el.dataset.key);break;
+    case 'unlock':requireAdmin(()=>{},'Enter admin credentials to unlock full access.');break;
+    case 'logout':session.userId=null;session.role=null;try{sessionStorage.removeItem('gg2_session');}catch(e2){};$('loginOverlay').innerHTML='';showLogin();break;
+    case 'close-modal':closeModal();break;
+    case 'modal-back':if(e.target===el)closeModal();break;
+  }
+  if(!e.target.closest('.results')&&a!=='search-catalog')$('searchResults').className='results';
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const a=el.dataset.act,id=el.dataset.id;
+  if(session.role!=='admin'&&ADMIN_ONLY.includes(a)){
+    requireAdmin(()=>dispatchAct(a,el,e,id),'Enter the admin PIN to continue: '+a.replace(/-/g,' '));
+    return;
+  }
+  dispatchAct(a,el,e,id);
+});
+document.addEventListener('change',e=>{
+  if(e.target.hasAttribute('data-order-status'))setStatus(e.target.getAttribute('data-order-status'),e.target.value);
+  if(e.target.hasAttribute('data-direct-rate')){
+    const apply=()=>{const x=directItems().find(i=>i.id===e.target.getAttribute('data-direct-rate'));if(x){x.rate=+e.target.value||0;persist('settings');toast('Rate updated ✓');}};
+    if(session.role!=='admin')requireAdmin(apply,'Admin credentials required to change prices.');else apply();
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.hasAttribute('data-ed-rate')){if(session.role!=='admin')return;editor.items[+t.getAttribute('data-ed-rate')].rate=+t.value||0;const i=+t.getAttribute('data-ed-rate');const c=document.querySelector(`[data-ed-amt="${i}"]`);if(c)c.textContent=money(editor.items[i].rate*editor.items[i].qty);calcEditor();}
+  if(t.hasAttribute('data-ed-qty')){const i=+t.getAttribute('data-ed-qty');editor.items[i].qty=Math.max(1,+t.value||1);const c=document.querySelector(`[data-ed-amt="${i}"]`);if(c)c.textContent=money(editor.items[i].rate*editor.items[i].qty);calcEditor();}
+  if(t.hasAttribute('data-cart-qty')){const i=+t.getAttribute('data-cart-qty');cart[i].qty=Math.max(1,+t.value||1);renderCart();}
+  if(t.hasAttribute('data-direct-rate')){const x=directItems().find(i=>i.id===t.getAttribute('data-direct-rate'));if(x)x.rate=+t.value||0;}
+  if(t.id==='posCust')posCustomer=t.value;
+});
+$('globalSearch').addEventListener('input',e=>globalSearch(e.target.value));
+document.addEventListener('keydown',e=>{
+  const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
+  if(e.key==='Escape'){closeModal();$('searchResults').className='results';}
+  if(e.key==='/'&&!typing){e.preventDefault();$('globalSearch').focus();}
+  if(e.key.toLowerCase()==='n'&&!typing){openEditor();nav('inquiry');}
+  if(e.key.toLowerCase()==='p'&&!typing){nav('pos');}
+});
+
+/* ---------- boot ---------- */
+$('topDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+applyFavicon();
+initAuth();
+</script>
+</body>
+</html>
+
